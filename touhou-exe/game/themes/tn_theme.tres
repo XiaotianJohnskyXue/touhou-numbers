@@ -1,0 +1,201 @@
+[gd_resource type="Theme" load_steps=27 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/ui.otf" id="font_ui"]
+[ext_resource type="FontFile" path="res://assets/fonts/numbers.ttf" id="font_numbers"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_base.svg" id="ui_panel_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_hand.svg" id="ui_panel_hand"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_sealed.svg" id="ui_panel_sealed"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_warning.svg" id="ui_panel_warning"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_queue.svg" id="ui_panel_queue"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_paper.svg" id="ui_panel_paper"]
+[ext_resource type="Texture2D" path="res://assets/ui/panels/panel_target.svg" id="ui_panel_target"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_normal.svg" id="ui_button_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_hover.svg" id="ui_button_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_pressed.svg" id="ui_button_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_disabled.svg" id="ui_button_disabled"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/button_focus.svg" id="ui_button_focus"]
+
+[sub_resource type="StyleBoxTexture" id="panel_base"]
+texture = ExtResource("ui_panel_base")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="panel_hand"]
+texture = ExtResource("ui_panel_hand")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="panel_sealed"]
+texture = ExtResource("ui_panel_sealed")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="panel_warning"]
+texture = ExtResource("ui_panel_warning")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="panel_queue"]
+texture = ExtResource("ui_panel_queue")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="panel_paper"]
+texture = ExtResource("ui_panel_paper")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="panel_target"]
+texture = ExtResource("ui_panel_target")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="button_normal"]
+texture = ExtResource("ui_button_normal")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="button_hover"]
+texture = ExtResource("ui_button_hover")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="button_pressed"]
+texture = ExtResource("ui_button_pressed")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="button_disabled"]
+texture = ExtResource("ui_button_disabled")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="button_focus"]
+texture = ExtResource("ui_button_focus")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[resource]
+resource_name = "TN · 数式纸符"
+default_font = ExtResource("font_ui")
+default_font_size = 28
+Label/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+Button/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+RichTextLabel/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+CheckButton/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+OptionButton/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+LineEdit/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+PopupMenu/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+Button/font_sizes/font_size = 28
+Button/colors/font_disabled_color = Color(0.756863, 0.800000, 0.843137, 1)
+Button/colors/font_hover_color = Color(1.000000, 0.952941, 0.862745, 1)
+Button/colors/font_pressed_color = Color(0.580392, 0.874510, 0.764706, 1)
+Button/constants/h_separation = 12
+Button/styles/normal = SubResource("button_normal")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/pressed = SubResource("button_pressed")
+Button/styles/disabled = SubResource("button_disabled")
+Button/styles/focus = SubResource("button_focus")
+Panel/styles/panel = SubResource("panel_base")
+PanelContainer/styles/panel = SubResource("panel_base")
+ProgressBar/styles/background = SubResource("panel_hand")
+ProgressBar/styles/fill = SubResource("panel_sealed")
+ProgressBar/font_sizes/font_size = 24
+ProgressBar/colors/font_color = Color(1.000000, 0.952941, 0.862745, 1)
+TooltipPanel/styles/panel = SubResource("panel_base")
+TooltipLabel/font_sizes/font_size = 24
+TnNumber/base_type = &"Label"
+TnNumber/font_sizes/font_size = 80
+TnNumber/fonts/font = ExtResource("font_numbers")
+TnNumberDense/base_type = &"Label"
+TnNumberDense/font_sizes/font_size = 72
+TnNumberDense/fonts/font = ExtResource("font_numbers")
+TnHeading/base_type = &"Label"
+TnHeading/font_sizes/font_size = 36
+TnCaption/base_type = &"Label"
+TnCaption/font_sizes/font_size = 24
+TnWarning/base_type = &"Label"
+TnWarning/font_sizes/font_size = 28
+TnWarning/colors/font_color = Color(1.000000, 0.819608, 0.603922, 1)
+TnHand/base_type = &"PanelContainer"
+TnHand/styles/panel = SubResource("panel_hand")
+TnSealed/base_type = &"PanelContainer"
+TnSealed/styles/panel = SubResource("panel_sealed")
+TnWarningPanel/base_type = &"PanelContainer"
+TnWarningPanel/styles/panel = SubResource("panel_warning")
+TnQueue/base_type = &"PanelContainer"
+TnQueue/styles/panel = SubResource("panel_queue")
+TnTarget/base_type = &"PanelContainer"
+TnTarget/styles/panel = SubResource("panel_target")

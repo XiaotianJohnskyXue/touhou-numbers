@@ -1,0 +1,6216 @@
+{
+  "schemaVersion": "tn-story-directions-1-candidate",
+  "editorialRevision": "P0.30.1",
+  "status": "integrated-main-extra-directions",
+  "defaults": {
+    "clockOwner": "Root",
+    "pauseReason": "dialogue",
+    "advance": "manual; animation_never_blocks_next_or_skip",
+    "music": "Root将scene.music交音频；或连接music_requested，二选一，按scene token去重",
+    "musicOnExit": "下一场有音乐则接续；恢复battle时由Root根据最终快照恢复当前关BGM，不重新new_run",
+    "fadeMsProposed": 250,
+    "fontAsset": "font_ui",
+    "safeLayout": "1920x1080设计，1280x720需02实际验证；自动换行和文本溢出翻页，不截断；无自动前进",
+    "skip": "整场跳过，停止可选提示，完成恰一次；取消/失败的资源回调不得再完成场景",
+    "reducedMotion": "静态高亮替代光束/闪光/位移，无强闪，无屏幕摇动",
+    "fallback": {
+      "portrait": "resolver返回非Texture2D或null：角色姓名+带稳定ID的占位卡；不借用另一个人的脸",
+      "background": "非Texture2D或null：低对比纯色+缺失ID，正文完整保留",
+      "font": "非Font或null：系统中文回退；实际字形由02检查",
+      "music": "非AudioStream或null：静音并按ID只记一次，不卡住完成",
+      "cutinOrEffect": "不支持的演出提示或缺Resource直接省略，不伪造PublicEvent"
+    }
+  },
+  "scenes": [
+    {
+      "sceneId": "prologue",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_prologue_shrine",
+      "music": "bgm_title",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "narrator": {
+          "displayName": "旁白",
+          "side": "none",
+          "slot": "none"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage1_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "rumia": {
+          "displayName": "露米娅",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage1_wriggle_join",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "wriggle": {
+          "displayName": "莉格露·奈特巴格",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "rumia": {
+          "displayName": "露米娅",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage1_clear",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "wriggle": {
+          "displayName": "莉格露·奈特巴格",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "rumia": {
+          "displayName": "露米娅",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage2_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "cirno": {
+          "displayName": "琪露诺",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "utsuho": {
+          "displayName": "灵乌路空",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage2_clear",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "cirno": {
+          "displayName": "琪露诺",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "utsuho": {
+          "displayName": "灵乌路空",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage3_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "satori": {
+          "displayName": "古明地觉",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "koishi": {
+          "displayName": "古明地恋",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "advance": "manual",
+          "optionalCues": [],
+          "line": 7,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker"
+        },
+        {
+          "advance": "manual",
+          "optionalCues": [],
+          "line": 8,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker"
+        },
+        {
+          "advance": "manual",
+          "optionalCues": [],
+          "line": 9,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker"
+        }
+      ]
+    },
+    {
+      "sceneId": "stage3_clear",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "satori": {
+          "displayName": "古明地觉",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "koishi": {
+          "displayName": "古明地恋",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage4_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "sakuya": {
+          "displayName": "十六夜咲夜",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "eirin": {
+          "displayName": "八意永琳",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage4_clear",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "narrator": {
+          "displayName": "旁白",
+          "side": "none",
+          "slot": "none"
+        },
+        "sakuya": {
+          "displayName": "十六夜咲夜",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "eirin": {
+          "displayName": "八意永琳",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 11,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage5_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "chen": {
+          "displayName": "橙",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "ran": {
+          "displayName": "八云蓝",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "chen",
+          "displayName": "橙",
+          "portrait": "portrait_chen_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "advance": "manual",
+          "optionalCues": [],
+          "line": 7,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker"
+        },
+        {
+          "line": 8,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage5_clear",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "chen": {
+          "displayName": "橙",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "ran": {
+          "displayName": "八云蓝",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "chen",
+          "displayName": "橙",
+          "portrait": "portrait_chen_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage6_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage6_clear",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "narrator": {
+          "displayName": "旁白",
+          "side": "none",
+          "slot": "none"
+        },
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "komachi": {
+          "displayName": "小野塚小町",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "yuyuko": {
+          "displayName": "西行寺幽幽子",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": [
+            {
+              "assetId": "fx_robot_reveal",
+              "assetType": "effect",
+              "when": "line_text_completed",
+              "note": "仅在本句完整显示以后可揭露，不可在场景入场即播",
+              "implementationStatus": "optional-proposed-not-bound",
+              "completionDependency": false,
+              "fallback": "省略；对白与下一句仍可继续"
+            }
+          ]
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 11,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 12,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 13,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 14,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 15,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 16,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 17,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 18,
+          "speaker": "komachi",
+          "displayName": "小野塚小町",
+          "portrait": "portrait_komachi_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 19,
+          "speaker": "yuyuko",
+          "displayName": "西行寺幽幽子",
+          "portrait": "portrait_yuyuko_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "ending",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_ending",
+      "music": "bgm_ending",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "narrator": {
+          "displayName": "旁白",
+          "side": "none",
+          "slot": "none"
+        },
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_intro",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_reimu_clear",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_boss_intro",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_midbattle",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_clear",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "narrator": {
+          "displayName": "旁白",
+          "side": "none",
+          "slot": "none"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 11,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 12,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 13,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 14,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 15,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 16,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 17,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_ending",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_banquet",
+      "music": "bgm_banquet",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "narrator": {
+          "displayName": "旁白",
+          "side": "none",
+          "slot": "none"
+        },
+        "cirno": {
+          "displayName": "琪露诺",
+          "side": "player",
+          "slot": "left"
+        },
+        "utsuho": {
+          "displayName": "灵乌路空",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "satori": {
+          "displayName": "古明地觉",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "koishi": {
+          "displayName": "古明地恋",
+          "side": "player",
+          "slot": "left"
+        },
+        "sakuya": {
+          "displayName": "十六夜咲夜",
+          "side": "player",
+          "slot": "left"
+        },
+        "eirin": {
+          "displayName": "八意永琳",
+          "side": "player",
+          "slot": "left"
+        },
+        "chen": {
+          "displayName": "橙",
+          "side": "player",
+          "slot": "left"
+        },
+        "ran": {
+          "displayName": "八云蓝",
+          "side": "player",
+          "slot": "left"
+        },
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "player",
+          "slot": "left"
+        },
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "player",
+          "slot": "left"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 11,
+          "speaker": "chen",
+          "displayName": "橙",
+          "portrait": "portrait_chen_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 12,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 13,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 14,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 15,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 16,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 17,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 18,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 19,
+          "speaker": "narrator",
+          "displayName": "旁白",
+          "portrait": null,
+          "expression": null,
+          "slot": "none",
+          "focus": "narration_dim_existing_portraits",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_nightbird",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "rumia": {
+          "displayName": "露米娅",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_firefly",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "wriggle": {
+          "displayName": "莉格露·奈特巴格",
+          "side": "encounter",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_fog",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "rumia": {
+          "displayName": "露米娅",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "wriggle": {
+          "displayName": "莉格露·奈特巴格",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "rumia",
+          "displayName": "露米娅",
+          "portrait": "portrait_rumia_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "wriggle",
+          "displayName": "莉格露·奈特巴格",
+          "portrait": "portrait_wriggle_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_freeze",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "cirno": {
+          "displayName": "琪露诺",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_happy",
+          "expression": "happy",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_fusion",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "utsuho": {
+          "displayName": "灵乌路空",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_reactor",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "utsuho": {
+          "displayName": "灵乌路空",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "cirno": {
+          "displayName": "琪露诺",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "cirno",
+          "displayName": "琪露诺",
+          "portrait": "portrait_cirno_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "utsuho",
+          "displayName": "灵乌路空",
+          "portrait": "portrait_utsuho_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_memory",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "satori": {
+          "displayName": "古明地觉",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_unconscious",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "koishi": {
+          "displayName": "古明地恋",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_dreamseal",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_barrier",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_dreamborn",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_darkfreeze",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_memoryrepeat",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_mazetakeover",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_eternity",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_exchange",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_echo",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_frozenblade",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_mind",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_loop",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "extra_spell_intro_final",
+      "priority": "P0",
+      "runtimeGate": "extra",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "机器人灵梦",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "nitori": {
+          "displayName": "河城荷取",
+          "side": "player",
+          "slot": "left"
+        },
+        "marisa": {
+          "displayName": "雾雨魔理沙",
+          "side": "player",
+          "slot": "left"
+        },
+        "reimu_true": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_robot_reimu_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "nitori",
+          "displayName": "河城荷取",
+          "portrait": "portrait_nitori_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "marisa",
+          "displayName": "雾雨魔理沙",
+          "portrait": "portrait_marisa_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu_true",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_dream",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "koishi": {
+          "displayName": "古明地恋",
+          "side": "encounter",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "satori": {
+          "displayName": "古明地觉",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "satori",
+          "displayName": "古明地觉",
+          "portrait": "portrait_satori_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "koishi",
+          "displayName": "古明地恋",
+          "portrait": "portrait_koishi_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "mokou_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_mokou_honest",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_timestop",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "sakuya": {
+          "displayName": "十六夜咲夜",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "eirin": {
+          "displayName": "八意永琳",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_medicine",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "eirin": {
+          "displayName": "八意永琳",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_gentle_eternity",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "sakuya": {
+          "displayName": "十六夜咲夜",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "eirin": {
+          "displayName": "八意永琳",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_eternal_potions",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "sakuya": {
+          "displayName": "十六夜咲夜",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "eirin": {
+          "displayName": "八意永琳",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "sakuya",
+          "displayName": "十六夜咲夜",
+          "portrait": "portrait_sakuya_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "eirin",
+          "displayName": "八意永琳",
+          "portrait": "portrait_eirin_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_gap",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "ran": {
+          "displayName": "八云蓝",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_family",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "ran": {
+          "displayName": "八云蓝",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "chen": {
+          "displayName": "橙",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "chen",
+          "displayName": "橙",
+          "portrait": "portrait_chen_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_portals",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "ran": {
+          "displayName": "八云蓝",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_agent",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "yukari": {
+          "displayName": "八云紫",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "ran": {
+          "displayName": "八云蓝",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "chen": {
+          "displayName": "橙",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "chen",
+          "displayName": "橙",
+          "portrait": "portrait_chen_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "ran",
+          "displayName": "八云蓝",
+          "portrait": "portrait_ran_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "yukari",
+          "displayName": "八云紫",
+          "portrait": "portrait_yukari_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_fourfold",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_alone",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_maze",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_neutral",
+          "expression": "neutral",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_mokou_phoenix",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_mokou_volcano",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage6_coop_intro",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "alice": {
+          "displayName": "爱丽丝·玛格特罗依德",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "alice",
+          "displayName": "爱丽丝·玛格特罗依德",
+          "portrait": "portrait_alice_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "alice",
+          "displayName": "爱丽丝·玛格特罗依德",
+          "portrait": "portrait_alice_defeated",
+          "expression": "defeated",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_mokou_tobe",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "alice": {
+          "displayName": "爱丽丝·玛格特罗依德",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "alice",
+          "displayName": "爱丽丝·玛格特罗依德",
+          "portrait": "portrait_alice_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "alice",
+          "displayName": "爱丽丝·玛格特罗依德",
+          "portrait": "portrait_alice_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "stage6_fate_warning",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "komachi": {
+          "displayName": "小野塚小町",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "alice": {
+          "displayName": "爱丽丝·玛格特罗依德",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "yuyuko": {
+          "displayName": "西行寺幽幽子",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "komachi",
+          "displayName": "小野塚小町",
+          "portrait": "portrait_komachi_surprised",
+          "expression": "surprised",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "alice",
+          "displayName": "爱丽丝·玛格特罗依德",
+          "portrait": "portrait_alice_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "yuyuko",
+          "displayName": "西行寺幽幽子",
+          "portrait": "portrait_yuyuko_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_defeated",
+          "expression": "defeated",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    },
+    {
+      "sceneId": "spell_intro_mokou_sisyphus",
+      "priority": "P0",
+      "runtimeGate": "main",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "actorsForPlayback": {
+        "komachi": {
+          "displayName": "小野塚小町",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "alice": {
+          "displayName": "爱丽丝·玛格特罗依德",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "yuyuko": {
+          "displayName": "西行寺幽幽子",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "reimu": {
+          "displayName": "博丽灵梦",
+          "side": "player",
+          "slot": "left"
+        },
+        "flandre": {
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "side": "enemy",
+          "slot": "right"
+        },
+        "mokou": {
+          "displayName": "藤原妹红",
+          "side": "enemy",
+          "slot": "right"
+        }
+      },
+      "portraitLayout": "replace_previous_speaker_in_slot; keep_player_and_current_opponent",
+      "lines": [
+        {
+          "line": 1,
+          "speaker": "komachi",
+          "displayName": "小野塚小町",
+          "portrait": "portrait_komachi_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 2,
+          "speaker": "alice",
+          "displayName": "爱丽丝·玛格特罗依德",
+          "portrait": "portrait_alice_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 3,
+          "speaker": "yuyuko",
+          "displayName": "西行寺幽幽子",
+          "portrait": "portrait_yuyuko_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 4,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_surprised",
+          "expression": "surprised",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 5,
+          "speaker": "komachi",
+          "displayName": "小野塚小町",
+          "portrait": "portrait_komachi_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 6,
+          "speaker": "flandre",
+          "displayName": "芙兰朵露·斯卡蕾特",
+          "portrait": "portrait_flandre_confident",
+          "expression": "confident",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 7,
+          "speaker": "mokou",
+          "displayName": "藤原妹红",
+          "portrait": "portrait_mokou_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 8,
+          "speaker": "komachi",
+          "displayName": "小野塚小町",
+          "portrait": "portrait_komachi_neutral",
+          "expression": "neutral",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 9,
+          "speaker": "reimu",
+          "displayName": "博丽灵梦",
+          "portrait": "portrait_reimu_confident",
+          "expression": "confident",
+          "slot": "left",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        },
+        {
+          "line": 10,
+          "speaker": "yuyuko",
+          "displayName": "西行寺幽幽子",
+          "portrait": "portrait_yuyuko_happy",
+          "expression": "happy",
+          "slot": "right",
+          "focus": "speaker",
+          "advance": "manual",
+          "optionalCues": []
+        }
+      ]
+    }
+  ],
+  "storyRevision": "STORY-24"
+}

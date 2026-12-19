@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": "tn-dialogue-routes-1-candidate",
+  "ruleVersion": "TN-0.22.0",
+  "storyRevision": "STORY-24",
+  "contract": "tn-exe-port-1",
+  "editorialRevision": "P0.30.1",
+  "status": "integrated-main-extra",
+  "extraRuntimeEnabled": false,
+  "context": {
+    "owner": "Root",
+    "flow": "main|practice|gallery|extra",
+    "runInstanceId": "Root生成且随同一局保存，不是核心DTO新增字段",
+    "stageIndex": "事件details.stage优先且须与事件snapshot.run.stage一致，不读Result最终快照来认旧关卡",
+    "spellIndex": "事件snapshot.run.spellIndex，0起算",
+    "practice": "事件snapshot.run.practice；练习复用所选关卡/符卡的对白路由与本关收尾，不触发下一关。关卡练习逐段完整对白；符卡练习先播入关/参战/本符介绍，末符后保留本关收尾。",
+    "sceneId": "scene_finished参数；还需校验当前播放token"
+  },
+  "guard": {
+    "enabled": true,
+    "flowsExcluded": [
+      "gallery"
+    ],
+    "unknownTrigger": "ignore",
+    "missingScene": "log_once_then_complete_token",
+    "failOrDraw": "no_clear_or_ending_dialogue"
+  },
+  "stageBoundaries": [
+    {
+      "stageIndex": 0,
+      "encounterId": "rumia",
+      "phaseCount": 6,
+      "lastSpellIndex": 5,
+      "lastSpellId": "rumia-s3"
+    },
+    {
+      "stageIndex": 1,
+      "encounterId": "cirno",
+      "phaseCount": 6,
+      "lastSpellIndex": 5,
+      "lastSpellId": "cirno-s3"
+    },
+    {
+      "stageIndex": 2,
+      "encounterId": "satori",
+      "phaseCount": 6,
+      "lastSpellIndex": 5,
+      "lastSpellId": "satori-dream"
+    },
+    {
+      "stageIndex": 3,
+      "encounterId": "sakuya",
+      "phaseCount": 8,
+      "lastSpellIndex": 7,
+      "lastSpellId": "sakuya-s3"
+    },
+    {
+      "stageIndex": 4,
+      "encounterId": "yakumo",
+      "phaseCount": 8,
+      "lastSpellIndex": 7,
+      "lastSpellId": "yakumo-agent"
+    },
+    {
+      "stageIndex": 5,
+      "encounterId": "flandre",
+      "phaseCount": 16,
+      "lastSpellIndex": 15,
+      "lastSpellId": "flandre-mokou-sisyphus"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route_prologue",
+      "sceneId": "prologue",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "root_lifecycle",
+        "kind": "new_main_run_ready",
+        "match": {
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage1_intro",
+      "sceneId": "stage1_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "dialogue_signal",
+        "kind": "scene_finished",
+        "match": {
+          "sceneId": "prologue"
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage1_clear",
+      "sceneId": "stage1_clear",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage2_intro",
+      "sceneId": "stage2_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 0,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage2_clear",
+      "sceneId": "stage2_clear",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage3_intro",
+      "sceneId": "stage3_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageStart",
+        "match": {
+          "stageIndex": 2,
+          "spellIndex": 0,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage3_clear",
+      "sceneId": "stage3_clear",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 2,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage4_intro",
+      "sceneId": "stage4_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageStart",
+        "match": {
+          "stageIndex": 3,
+          "spellIndex": 0,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage4_clear",
+      "sceneId": "stage4_clear",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 3,
+          "spellIndex": 7,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage5_intro",
+      "sceneId": "stage5_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageStart",
+        "match": {
+          "stageIndex": 4,
+          "spellIndex": 0,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage5_clear",
+      "sceneId": "stage5_clear",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 4,
+          "spellIndex": 7,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage6_intro",
+      "sceneId": "stage6_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 0,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage6_clear",
+      "sceneId": "stage6_clear",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 15,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_ending",
+      "sceneId": "ending",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "dialogue_signal",
+        "kind": "scene_finished",
+        "match": {
+          "sceneId": "stage6_clear"
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "show_main_result_then_extra_invitation",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_intro",
+      "sceneId": "extra_intro",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "root_lifecycle",
+        "kind": "new_extra_run_ready",
+        "match": {}
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_reimu_clear",
+      "sceneId": "extra_reimu_clear",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_boss_intro",
+      "sceneId": "extra_boss_intro",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "dialogue_signal",
+        "kind": "scene_finished",
+        "match": {
+          "sceneId": "extra_reimu_clear"
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_midbattle",
+      "sceneId": "extra_midbattle",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellBreak",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 9,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_clear",
+      "sceneId": "extra_clear",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "stageClear",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 17,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_ending",
+      "sceneId": "extra_ending",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "dialogue_signal",
+        "kind": "scene_finished",
+        "match": {
+          "sceneId": "extra_clear"
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "show_extra_result",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage1_wriggle_join",
+      "sceneId": "stage1_wriggle_join",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 2,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_nightbird",
+      "sceneId": "spell_intro_nightbird",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_firefly",
+      "sceneId": "spell_intro_firefly",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_fog",
+      "sceneId": "spell_intro_fog",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_freeze",
+      "sceneId": "spell_intro_freeze",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_fusion",
+      "sceneId": "spell_intro_fusion",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_reactor",
+      "sceneId": "spell_intro_reactor",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_memory",
+      "sceneId": "spell_intro_memory",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 2,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_unconscious",
+      "sceneId": "spell_intro_unconscious",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 2,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_dreamseal",
+      "sceneId": "extra_spell_intro_dreamseal",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_barrier",
+      "sceneId": "extra_spell_intro_barrier",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_dreamborn",
+      "sceneId": "extra_spell_intro_dreamborn",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 0,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_darkfreeze",
+      "sceneId": "extra_spell_intro_darkfreeze",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_memoryrepeat",
+      "sceneId": "extra_spell_intro_memoryrepeat",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_mazetakeover",
+      "sceneId": "extra_spell_intro_mazetakeover",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_eternity",
+      "sceneId": "extra_spell_intro_eternity",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 7,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_exchange",
+      "sceneId": "extra_spell_intro_exchange",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 9,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_echo",
+      "sceneId": "extra_spell_intro_echo",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 11,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_frozenblade",
+      "sceneId": "extra_spell_intro_frozenblade",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 13,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_mind",
+      "sceneId": "extra_spell_intro_mind",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 15,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_loop",
+      "sceneId": "extra_spell_intro_loop",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 16,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_extra_spell_intro_final",
+      "sceneId": "extra_spell_intro_final",
+      "enabled": true,
+      "flow": "extra",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 1,
+          "spellIndex": 17,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_dream",
+      "sceneId": "spell_intro_dream",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 2,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_mokou_intro",
+      "sceneId": "mokou_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 6,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_mokou_honest",
+      "sceneId": "spell_intro_mokou_honest",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 9,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_timestop",
+      "sceneId": "spell_intro_timestop",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 3,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_medicine",
+      "sceneId": "spell_intro_medicine",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 3,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_gentle_eternity",
+      "sceneId": "spell_intro_gentle_eternity",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 3,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_eternal_potions",
+      "sceneId": "spell_intro_eternal_potions",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 3,
+          "spellIndex": 7,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_gap",
+      "sceneId": "spell_intro_gap",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 4,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_family",
+      "sceneId": "spell_intro_family",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 4,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_portals",
+      "sceneId": "spell_intro_portals",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 4,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_agent",
+      "sceneId": "spell_intro_agent",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 4,
+          "spellIndex": 7,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_fourfold",
+      "sceneId": "spell_intro_fourfold",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 1,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_alone",
+      "sceneId": "spell_intro_alone",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 3,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_maze",
+      "sceneId": "spell_intro_maze",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 5,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_mokou_phoenix",
+      "sceneId": "spell_intro_mokou_phoenix",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 7,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_mokou_volcano",
+      "sceneId": "spell_intro_mokou_volcano",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 11,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage6_coop_intro",
+      "sceneId": "stage6_coop_intro",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 12,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_mokou_tobe",
+      "sceneId": "spell_intro_mokou_tobe",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 13,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_stage6_fate_warning",
+      "sceneId": "stage6_fate_warning",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 14,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    },
+    {
+      "id": "route_spell_intro_mokou_sisyphus",
+      "sceneId": "spell_intro_mokou_sisyphus",
+      "enabled": true,
+      "flow": "main",
+      "trigger": {
+        "source": "public_event",
+        "kind": "spellStart",
+        "match": {
+          "stageIndex": 5,
+          "spellIndex": 15,
+          "practice": false
+        }
+      },
+      "dedupe": "once_per_run_scene",
+      "pauseReason": "dialogue",
+      "onFinish": "continue_presentation_queue",
+      "onSkip": "same_as_finish"
+    }
+  ],
+  "transaction": {
+    "settle": "保存服务返回的最终状态；只分发一次公开事件",
+    "queue": "按同一Result中事件顺序捕获场景，先旧关clear，再新关intro；不再次dispatch或advance_to",
+    "clock": "处理Result后、任何下一次时钟推进前由Root持有dialogue原因；服务可能已经初始化下一阶段，演出期间不advance_to",
+    "resume": "完成本批全部对白后只释放dialogue，menu/focus/cinematic仍存在则不恢复；重新以当前现实时间为锚，不补跑对白耗时",
+    "idempotency": "runInstanceId+sceneId去重；pending/playing/completed状态与局保存，重复signal/event不重播也不重复后继导航",
+    "skip": "skip_scene触发一次scene_finished；同一token完成逻辑与逐句读完相同；跳过不改运算/生命/BOMB",
+    "reload": "Root存档封套含pending队列与完成集合；读档时未完成场景从该场开头重播；核心export_save保持不变；不按当前stage猜补关后",
+    "cancel": "退回标题销毁播放实例并释放其持有原因，取消不算完成；已有存档保留未完成场景",
+    "newRun": "新runInstanceId清空本局故事账本；设置中跳过已看对白也必须走一次完成路径"
+  },
+  "identity": {
+    "reimu": "始终机器人；正篇揭露时点不变。Extra显示机器人灵梦。",
+    "reimu_true": "Extra道中Boss；败北后加入玩家队伍。显示博丽灵梦（本人）。",
+    "revealCommit": "stage6_clear完成或跳过后，Root记入本局revealed；不向核心改actorId或数值"
+  }
+}

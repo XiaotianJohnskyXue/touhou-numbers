@@ -1,0 +1,9 @@
+Original UI assets for 东方数式录 · 03-ui-assets
+Created 2026-10-15 for this project by the Codex UI workstream.
+All SVG geometry, palette, panel skins and preview compositions in this workstream
+are newly authored, not traced or copied from third-party game UI or icon packs.
+To the extent copyright applies, these original UI files are dedicated under CC0 1.0.
+CC0 legal instrument: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+This grant does not apply to the fonts, character IP, or any external assets.
+Font files retain their respective SIL Open Font License 1.1 notices.
+No character portraits, game backgrounds, music or original Touhou recordings included.

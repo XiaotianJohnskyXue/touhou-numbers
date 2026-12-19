@@ -1,0 +1,2 @@
+# Preserve archive bytes, including asset checksums, without LF/CRLF conversion.
+* -text

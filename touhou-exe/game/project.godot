@@ -1,0 +1,32 @@
+; P0.30.6 free-release preparation; rules, STORY-24 and seven BGM tracks unchanged.
+config_version=5
+
+[application]
+config/name="东方凑十录"
+config/version="TN-EXE-P0.30.6"
+config/icon="res://assets/ui/app_icon.svg"
+run/main_scene="res://app/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="TouhouNumbers-P0"
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/size/min_width=1280
+window/size/min_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.035,0.06,0.08,1)
+
+[debug]
+gdscript/warnings/treat_warnings_as_errors=false
+
+[audio]
+driver/enable_input=false
+

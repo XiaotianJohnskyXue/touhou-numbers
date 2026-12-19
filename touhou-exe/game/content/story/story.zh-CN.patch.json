@@ -1,0 +1,291 @@
+[
+  {
+    "op": "replace",
+    "path": "/updatedDate",
+    "value": "2026-10-15"
+  },
+  {
+    "op": "replace",
+    "path": "/status",
+    "value": "client-dialogue-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/authorNotes",
+    "value": [
+      "本稿为STORY-03二创剧情草案，尚未接入TN-0.22.0运行时；修订叙事、角色阵营与制作交接，不宣称Extra已能游玩。",
+      "正篇六关14场剧情及Extra四场的ID保持；Extra固定玩家方为魔理沙与真正灵梦，机器人灵梦固定为Boss。两名玩家方角色的控制方式、手数和目标数尚待设计。",
+      "数字碰手表示数值改变，不是增加手数。现有跨侧借数、算符与落点规则保持，来源不会因借用消失。",
+      "正篇灵梦任一只手到10就释放巨能并稳定锁定；这是封存的演出，不新增单手扣命。双手封存才完成阶段。Extra数值判定不能直接假定与正篇相同。",
+      "正篇角色共鸣值保持：露米娅10，琪露诺9，空左0右8，觉与恋5，咲夜16，永琳8，八云一家8，芙兰每手4；逐阶段起点、手数、生命、BOMB与冷却均不变。",
+      "正篇自机真心相信自己在退治异变。行为采集在她不知情时随战斗进行，身份揭露不能反写成她从一开始就在欺骗所有人。",
+      "冷热无感是感官反馈未完善，卡顿是整理行为资料时的异常。后者仅用停钟对白演出，不真的制造输入延迟；前者不免疫冻结、热量或敌方伤害。",
+      "觉读到的魔理沙激光是出厂保存的一段演示影像，后续收集的是数式操作与应对模式，二者不是同一种人类记忆。觉不能读到所有采样记录；魔理沙不是制造者。",
+      "前五关只给异常线索，芙兰在stage6_clear首次明确揭露机器人身份和异变起点。河童工业、人工智能产品与行为采集的完整解释在Extra战后才给出。",
+      "揭露前沿用博丽灵梦姓名及外观，不展示机械结构、厂家标识、采集进度或AI菜单。Extra可用公开样本预告表现她学会了正篇招式，不提前泄露玩家尚未体验的秘密。",
+      "机器人重现的是数字场中的数式效果与出招模式，不代表夺走各角色的完整能力。采集完成可对应解锁正篇样本库；真实学习算法、动态难度及组合规则尚未实现。",
+      "Extra胜利属于魔理沙与真正灵梦：击破机器人的战斗输出后，河童关闭异常数字场，机器人意识与性格保留，能够交流并参加酒会。",
+      "事故的本作二创解释：本应限制在试验场的数值交互场被错误设为全幻想乡，河童又把它的异常活动当成正常测试资料；属于需要纠正和赔偿的失误，不是恶意征服计划。",
+      "河城荷取暂任河童工业出面说明与赔偿的角色。这是本作分工，不声称来自原作设定；厂家责任与技术原因在本版结局得到回答。",
+      "结局须先显示停止扩散与能量消退、再说明误会和赔偿，最后才进入酒会；机器人不牺牲、不永远停机，也不留下谁制造了她的未解主线。",
+      "所有对白可跳过，完整对白停钟，战斗短句不阻塞操作。采集是游戏世界内的叙事设定，不表示软件已采集或上传现实玩家数据。",
+      "EXE-P0-05-01为STORY-03客户端候选；基础scene/line字段可交给TnDialogueView，演出旁表和Root路由仍需整合。Extra仅对白资料和规格提案，不是可玩关卡。"
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/0/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/0/lines/2/text",
+    "value": "她低头一看，左右手背上竟也各浮着一个数字。她让空中那个“1”划过算符，落向自己的手。手背上的数字立刻变了，空中的“1”却还在。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/1/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/lines/1/text",
+    "value": "刚才亮着的时候，我就记下了。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/2/lines/2/text",
+    "value": "湖边还有人在玩。雾那么大，她们放的光还是照得见。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/3/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/4/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/5/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/5/lines/6/text",
+    "value": "等到我的符卡，只瞄准一只。瞄准后会留两次运算给你，先把那只手锁住吧。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/5/lines/7/text",
+    "value": "轮到我的符卡，就让第三次交给我！不想选的时候，手自己也会动哦。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/6/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/7/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/8/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/9/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/9/lines/0/text",
+    "value": "哦？有趣。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/10/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/11/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/12/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/13/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/14/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/14/lines/6/text",
+    "value": "我停不下来。可是我已经记住了她们怎样选数、出招和应对……只要把这些办法再试一次。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/14/lines/7/text",
+    "value": "你一路退治，倒把数式的打法全带回来了。"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/15/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/16/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/16/lines",
+    "value": [
+      {
+        "speaker": "narrator",
+        "text": "最后一道数式被击破。机器人手中的能量散去，魔理沙与真正的灵梦稳稳落在神社前。",
+        "portrait": null
+      },
+      {
+        "speaker": "reimu",
+        "text": "输了……明明记住了那么多人的方法。",
+        "portrait": "portrait_reimu_defeated"
+      },
+      {
+        "speaker": "reimu_true",
+        "text": "现在能好好说话了。是谁把你做成我的样子的？",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "nitori",
+        "text": "等等！别拆，别拆！那是河童工业的新试作品！",
+        "portrait": "portrait_nitori_surprised"
+      },
+      {
+        "speaker": "nitori",
+        "text": "先关掉扩散场，战斗输出也锁住。她还能正常说话，不会再往外放数字。事情我会解释。",
+        "portrait": "portrait_nitori_neutral"
+      },
+      {
+        "speaker": "narrator",
+        "text": "荷取拨动控制器。不断冒出的新数值停了下来，空中残留的光点也逐渐消散。",
+        "portrait": null
+      },
+      {
+        "speaker": "marisa",
+        "text": "荷取？你们的新产品，已经学会自己跑出来惹异变了？",
+        "portrait": "portrait_marisa_neutral"
+      },
+      {
+        "speaker": "nitori",
+        "text": "是人工智能！本来想让她观察不同角色的数式行为，学会怎样和大家打交道。",
+        "portrait": "portrait_nitori_neutral"
+      },
+      {
+        "speaker": "reimu",
+        "text": "我以为……我是在退治异变。",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "nitori",
+        "text": "你的判断是真心的。只是你每次交手，里面也在记录对方怎样选数、出招和应对。",
+        "portrait": "portrait_nitori_neutral"
+      },
+      {
+        "speaker": "marisa",
+        "text": "所以我们一路见到的数字，是你们的试验场？",
+        "portrait": "portrait_marisa_neutral"
+      },
+      {
+        "speaker": "nitori",
+        "text": "本来只该在试验区里出现。可是范围设置……还写着“全幻想乡”。我又把传回来的资料当成正常试验了。是我的失误。",
+        "portrait": "portrait_nitori_neutral"
+      },
+      {
+        "speaker": "reimu_true",
+        "text": "这叫把整个幻想乡都当成试验区了。",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "reimu",
+        "text": "还有一件事。觉说她只能读到魔理沙的激光，为什么只有那段记忆？",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "nitori",
+        "text": "那是出厂时装进去的一段演示影像。后来记的都是数式变化和应对记录，和一个人亲历过的记忆不是一回事。",
+        "portrait": "portrait_nitori_neutral"
+      },
+      {
+        "speaker": "nitori",
+        "text": "还有冷热感觉的反馈没调好，整理刚记下的数式模式时也会短暂停顿。这两项我们都会修正。",
+        "portrait": "portrait_nitori_neutral"
+      },
+      {
+        "speaker": "reimu",
+        "text": "原来我记得最清楚的过去，是一段示范。",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "reimu_true",
+        "text": "今天发生的事倒是真的。包括我的鸟居和屋顶。",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "nitori",
+        "text": "我们负责修，也会补上试验限制。给大家添的麻烦……再备一桌赔礼，怎么样？",
+        "portrait": "portrait_nitori_neutral"
+      },
+      {
+        "speaker": "marisa",
+        "text": "一桌？六关的人都被你们拉去做过试验，至少得把大家都请来。",
+        "portrait": "portrait_marisa_neutral"
+      },
+      {
+        "speaker": "reimu_true",
+        "text": "在神社办。酒菜你们出，修缮的钱另外算。",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "reimu",
+        "text": "那我呢？我也可以来吗？",
+        "portrait": "portrait_reimu_neutral"
+      },
+      {
+        "speaker": "reimu_true",
+        "text": "可以。先帮忙摆桌子，别再模仿我指挥别人。",
+        "portrait": "portrait_reimu_neutral"
+      }
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/scenes/17/status",
+    "value": "reviewed-client-candidate-not-integrated"
+  },
+  {
+    "op": "add",
+    "path": "/editorialRevision",
+    "value": "EXE-P0-05-01"
+  }
+]

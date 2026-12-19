@@ -1,0 +1,4828 @@
+{
+  "schemaVersion": 1,
+  "version": "STORY-24",
+  "storyRevision": "STORY-24",
+  "updatedDate": "2026-11-11",
+  "status": "integrated-main-extra",
+  "premise": "一位自认是博丽灵梦的少女在神社醒来，发现空气和双手上的数字可以参与运算，单手到10便会释放巨大能量。众人玩得忘乎所以，幻想乡陷入危险，她于是出发退治。六关正篇既是这位自机的调查之旅，也是机器人收集沿途角色数式行为的过程；只有芙兰在战后揭穿自机是机器人，也是异变起点。Extra先由魔理沙与河城荷取击败不愿出门的真人灵梦，再由三人各持两手共同迎战机器人。机器人叠加并加强正篇收集的数式模式。击破后荷取关闭异常场域，说明河童工业人工智能试验事故、承诺赔偿，众人在神社办酒会。",
+  "actors": {
+    "narrator": {
+      "displayName": "旁白"
+    },
+    "reimu": {
+      "displayName": "博丽灵梦",
+      "displayNameAfterReveal": "机器人灵梦",
+      "identity": "正篇玩家操控、Extra作为Boss的机器人灵梦；河童工业的新型人工智能，起初自认博丽灵梦。",
+      "revealScene": "stage6_clear",
+      "portraitFamily": "portrait_reimu",
+      "notes": "speaker reimu始终是机器人。stage6_clear第3句揭晓前使用普通灵梦五态，揭晓后使用robot_reimu五态；Extra真正的灵梦单独以reimu_true出现。每句portraits给出说话者和旁听者的具体表情，listener只控制显示搭档，不改变说话顺序。"
+    },
+    "reimu_true": {
+      "displayName": "博丽灵梦",
+      "identity": "真人博丽灵梦；Extra道中Boss，被击败后加入玩家队伍。",
+      "firstScene": "extra_intro",
+      "portraitFamily": "portrait_reimu",
+      "notes": "真正的灵梦。始终使用portrait_reimu五态；Extra与机器人同屏时按独立角色处理。"
+    },
+    "marisa": {
+      "displayName": "雾雨魔理沙",
+      "identity": "Extra开场玩家角色，与河城荷取先说服真人灵梦，再三人退治机器人；不是制造者。",
+      "portraitFamily": "portrait_marisa"
+    },
+    "rumia": {
+      "displayName": "露米娅"
+    },
+    "cirno": {
+      "displayName": "琪露诺"
+    },
+    "utsuho": {
+      "displayName": "灵乌路空"
+    },
+    "satori": {
+      "displayName": "古明地觉"
+    },
+    "koishi": {
+      "displayName": "古明地恋"
+    },
+    "sakuya": {
+      "displayName": "十六夜咲夜"
+    },
+    "eirin": {
+      "displayName": "八意永琳"
+    },
+    "chen": {
+      "displayName": "橙"
+    },
+    "ran": {
+      "displayName": "八云蓝"
+    },
+    "yukari": {
+      "displayName": "八云紫"
+    },
+    "flandre": {
+      "displayName": "芙兰朵露·斯卡蕾特"
+    },
+    "nitori": {
+      "displayName": "河城荷取",
+      "identity": "Extra开场玩家角色、河童工业工程代表；参与战斗、检查与战后赔偿。",
+      "firstScene": "extra_intro",
+      "portraitFamily": "portrait_nitori",
+      "notes": "三人队伍之一，各两手。人工智能产品和工程代表职务为本作原创设定。"
+    },
+    "wriggle": {
+      "displayName": "莉格露·奈特巴格"
+    },
+    "mokou": {
+      "displayName": "藤原妹红",
+      "portraitFamily": "portrait_mokou",
+      "identity": "不老不死的人类；本作六面后半独立上场，随后与芙兰合作，双手目标均为0。",
+      "notes": "说话直率、略带不耐烦；在最终揭晓之前只察觉自机不怕热，不提前说出机器人身份。"
+    },
+    "alice": {
+      "displayName": "爱丽丝·玛格特罗依德",
+      "portraitFamily": "portrait_alice",
+      "identity": "魔法使与人偶师；六面合作符的视觉操线者，不另设数字或行动。",
+      "notes": "最终揭晓前不直接说出机器人身份；不把本作改编规则当作原作设定。"
+    },
+    "yuyuko": {
+      "displayName": "西行寺幽幽子",
+      "portraitFamily": "portrait_yuyuko",
+      "identity": "白玉楼的亡灵；语气悠闲，谈生死像谈寻常小事。",
+      "notes": "最终揭晓前不直接说出机器人身份；不把本作改编规则当作原作设定。"
+    },
+    "komachi": {
+      "displayName": "小野塚小町",
+      "portraitFamily": "portrait_komachi",
+      "identity": "三途河摆渡人；爽快直率，把不该收的船钱退回去。",
+      "notes": "最终揭晓前不直接说出机器人身份；不把本作改编规则当作原作设定。"
+    }
+  },
+  "authorNotes": [
+    "数字碰手表示数值改变，不是增加手数。现有跨侧借数、算符与落点规则保持，来源不会因借用消失。",
+    "本作数字改编：灵梦10，露米娅10，莉格露6，琪露诺9，空左0右8，觉三处与恋两手均5，咲夜16，永琳8，八云紫/蓝/橙均8，芙兰4，妹红0。人物数字来源在对白分段说明；这是本作规则，不是原作数值能力。附身符灵梦两手改4；本版无意识恋不设数字，仅蓄力干扰；末符无封手目标。",
+    "正篇自机真心相信自己在退治异变。行为采集在她不知情时随战斗进行，身份揭露不能反写成她从一开始就在欺骗所有人。",
+    "冷热无感是感官反馈未完善，卡顿是整理行为资料时的异常。后者仅用停钟对白演出，不真的制造输入延迟；前者不免疫冻结、热量或敌方伤害。",
+    "觉读到的魔理沙激光是出厂保存的一段演示影像，后续收集的是数式操作与应对模式，二者不是同一种人类记忆。觉不能读到所有采样记录；魔理沙不是制造者。",
+    "前五关只给异常线索，芙兰在stage6_clear首次明确揭露机器人身份和异变起点。河童工业、人工智能产品与行为采集的完整解释在Extra战后才给出。",
+    "揭露前沿用博丽灵梦姓名及外观，不展示机械结构、厂家标识、采集进度或AI菜单。Extra可用公开样本预告表现她学会了正篇招式，不提前泄露玩家尚未体验的秘密。",
+    "事故的本作二创解释：本应限制在试验场的数值交互场被错误设为全幻想乡，河童又把它的异常活动当成正常测试资料；属于需要纠正和赔偿的失误，不是恶意征服计划。",
+    "结局须先显示停止扩散与能量消退、再说明误会和赔偿，最后才进入酒会；机器人不牺牲、不永远停机，也不留下谁制造了她的未解主线。",
+    "所有对白可跳过，完整对白停钟，战斗短句不阻塞操作。采集是游戏世界内的叙事设定，不表示软件已采集或上传现实玩家数据。",
+    "Extra由魔理沙与荷取四手开场，真人灵梦在道中败北后加入成为六手；统一每手目标10、全队封存破段，共享一次运算冷却与单个暂存槽。",
+    "机器人使用固定设计的正篇样本叠加及加强，不读取玩家未来操作、不采集或上传现实玩家数据。",
+    "Extra采用3张道中符卡与10张Boss符卡，13符+11非符=24阶段；加强数值机制均属本作改编。",
+    "莉格露两侧各照一只；切尔诺贝利抓飞冰直接灭空右手火球，冰撞未提交运算线会冻裂；公共1常亮；完美冻结每式随机冻结两个算符。主线咲夜首次及之后隔一次自身行动临场两式；Extra入场预告三式、首次兑现。",
+    "STORY-22：保留62个scene ID与全部路由，重写第四至六关及恋，补各人数值来历。取原作对白的互相接话与人物视角，不复制整段。数字谐趣和当前合作关系属于本作改编；橙的正式显示名始终为橙。",
+    "P0.30.1：依据用户批注逐句审查主线和保留Extra全部391句；对白只写人物当下的行动、所见、能力和交往，不向玩家讲最优策略、输入步骤或默认保护规则。教学、无效输入说明与复盘日志由对应界面承担。",
+    "P0.30当前机制保持：四个芙兰蓬莱人偶只与妹红协作，玩家不能取用其数字；末符30秒纯BONUS，中弹扣一命但保留钱币与分数，禁收两秒；其他数值和机制不因本次文字修订改变。Extra仍保留内容但关闭入口，战斗内规则手册仍可用。",
+    "练习每次按当前路由播放入关、参战、符前及本关收尾对白，Ctrl可快进；只保持路由与演出，不新增核心字段、画像或音乐。音乐仍暂定。"
+  ],
+  "foreshadowing": [
+    {
+      "stage": 1,
+      "clue": "露米娅把到十发光当游戏，指出湖边也有人玩；此关不放身份诊断。",
+      "payoff": "让玩家先相信自己是在调查扩散的异变，而非一开场就猜身份。",
+      "guardrail": "只交代数字的危险与沿途去向，不提前暗示机械构造。"
+    },
+    {
+      "stage": 2,
+      "clue": "琪露诺的冰与空的热都能改变环境，但自机说不出冷热感觉。",
+      "payoff": "Extra战后解释为人工智能的冷热感觉反馈尚未完善，仍会受到数式攻击。",
+      "guardrail": "不写成伤害免疫；本关战后只提出疑问。"
+    },
+    {
+      "stage": 3,
+      "clue": "觉只能读到反复出现的魔理沙激光记忆，读不到灵梦此刻的抱怨。",
+      "payoff": "河童说明魔理沙激光来自出厂演示影像；后续数式行为日志不是觉能直接读取的人类经历。",
+      "guardrail": "觉不认出机器人，也不指控魔理沙。"
+    },
+    {
+      "stage": 4,
+      "clue": "咲夜未发动时停，自机却在说话时停顿一下；永琳确认不是咲夜的影响。",
+      "payoff": "整理新采集的战斗模式时出现短暂反应延迟，属于产品未完善。",
+      "guardrail": "只在停钟对白中演出，不变成实际输入卡顿。"
+    },
+    {
+      "stage": 5,
+      "clue": "紫说哦？有趣，却只用关于门与起点的谜语回应。",
+      "payoff": "紫从反应与数式规律中察觉不对；她只试探，完整原委留给Extra战后。",
+      "guardrail": "不明确揭露身份、异变源或制造者。"
+    },
+    {
+      "stage": 6,
+      "clue": "芙兰战后看见巫女外表下的机械结构，以及从自机延伸出去的数字能量。",
+      "payoff": "机器人身份与异变源首次揭露；Extra对手由正篇玩家自机转换而来，收集行为的用途随后显现。",
+      "guardrail": "芙兰知道眼前是什么，不等于知道谁制造、为何制造。"
+    }
+  ],
+  "extra": {
+    "status": "P0.8-runtime",
+    "playersBeforeMidboss": [
+      "marisa",
+      "nitori"
+    ],
+    "players": [
+      "marisa",
+      "nitori",
+      "reimu_true"
+    ],
+    "midboss": "reimu_true",
+    "boss": "reimu",
+    "controlScheme": "各人两手；四手扩六手；每手目标10，全部封存破段；共用一次操作冷却、一个暂存槽、生命/BOMB。",
+    "spellCards": {
+      "midboss": 3,
+      "boss": 10,
+      "nonspells": 11,
+      "totalPhases": 24
+    },
+    "learnedFrom": [
+      "rumia",
+      "cirno",
+      "satori",
+      "koishi",
+      "sakuya",
+      "eirin",
+      "yakumo",
+      "flandre"
+    ],
+    "learnedBehavior": "公开预告的固定机制组合与加强，不代表获得角色全部能力或读取未来玩家输入。",
+    "endingDraft": "关闭场域、解释试验事故、赔偿、保留机器人意识，全员酒会。",
+    "sources": [
+      "https://thwiki.cc/河城荷取",
+      "https://en.touhouwiki.net/index.php?mobileaction=toggle_view_desktop&title=Embodiment_of_Scarlet_Devil%2FSpell_Cards%2FExtra"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "prologue",
+      "title": "序章：醒来时，数字在飞",
+      "status": "STORY-10-candidate",
+      "background": "bg_prologue_shrine",
+      "music": "bgm_title",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "灵梦醒来时，神社的屋檐下飘着一串数字。风吹过，数字也不走。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "谁家的账本漏了？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "她抬手一拨。空中的“1”没少，手背却多了一个数。另一只手上也有。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "连两只手上也有。洗掉会不会省事些？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "试了几下，一只手刚好凑到十。白光轰过鸟居，远处落下一截树枝。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "……还是拿来打妖怪吧。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident"
+          }
+        },
+        {
+          "speaker": "narrator",
+          "text": "湖那边也亮了。先是尖叫，随后变成一片欢呼。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "已经玩上了？真会挑时候。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated"
+          }
+        },
+        {
+          "speaker": "reimu",
+          "text": "出门。再等一会儿，她们就该拿神社当靶子了。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage1_intro",
+      "title": "第1章 · 光明与黑暗",
+      "status": "STORY-22-candidate",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "rumia",
+          "text": "又亮了一棵！",
+          "portrait": "portrait_rumia_happy",
+          "portraits": {
+            "rumia": "portrait_rumia_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "树都断了，当然亮堂。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "rumia": "portrait_rumia_neutral"
+          },
+          "listener": "rumia"
+        },
+        {
+          "speaker": "rumia",
+          "text": "魔理沙说我伸开手像十进制。那我就凑十！",
+          "portrait": "portrait_rumia_neutral",
+          "portraits": {
+            "rumia": "portrait_rumia_neutral",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "她随口说的，你还真照着做。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "rumia": "portrait_rumia_happy"
+          },
+          "listener": "rumia"
+        },
+        {
+          "speaker": "rumia",
+          "text": "你不也在凑十吗？一起玩呀。",
+          "portrait": "portrait_rumia_happy",
+          "portraits": {
+            "rumia": "portrait_rumia_happy",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我来收拾乱放光的。先从你开始。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "rumia": "portrait_rumia_happy"
+          },
+          "listener": "rumia"
+        }
+      ]
+    },
+    {
+      "id": "stage1_wriggle_join",
+      "title": "萤火加入",
+      "status": "STORY-22-candidate",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "wriggle",
+          "text": "喂！别把光往草丛里打！",
+          "portrait": "portrait_wriggle_surprised",
+          "portraits": {
+            "wriggle": "portrait_wriggle_surprised",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "rumia",
+          "text": "虫子自己也会亮呀。",
+          "portrait": "portrait_rumia_neutral",
+          "portraits": {
+            "rumia": "portrait_rumia_neutral",
+            "wriggle": "portrait_wriggle_confident"
+          },
+          "listener": "wriggle"
+        },
+        {
+          "speaker": "wriggle",
+          "text": "那是它们在说话！",
+          "portrait": "portrait_wriggle_confident",
+          "portraits": {
+            "wriggle": "portrait_wriggle_confident",
+            "rumia": "portrait_rumia_neutral"
+          },
+          "listener": "rumia"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那就小声点。连虫子也来挡路。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "wriggle": "portrait_wriggle_confident"
+          },
+          "listener": "wriggle"
+        },
+        {
+          "speaker": "wriggle",
+          "text": "虫子有六条腿，我就用六。别小看虫子！",
+          "portrait": "portrait_wriggle_confident",
+          "portraits": {
+            "wriggle": "portrait_wriggle_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "好，好。你们一起上，省得我再跑一趟。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "wriggle": "portrait_wriggle_surprised"
+          },
+          "listener": "wriggle"
+        }
+      ]
+    },
+    {
+      "id": "stage1_clear",
+      "title": "第一关后：越玩越热闹",
+      "status": "STORY-07-integrated",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "wriggle",
+          "text": "别拍了！都散开，都散开！",
+          "portrait": "portrait_wriggle_defeated",
+          "portraits": {
+            "wriggle": "portrait_wriggle_defeated",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "rumia",
+          "text": "明明藏得这么黑……",
+          "portrait": "portrait_rumia_defeated",
+          "portraits": {
+            "rumia": "portrait_rumia_defeated",
+            "wriggle": "portrait_wriggle_defeated"
+          },
+          "listener": "wriggle"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你们还带了一群灯，藏什么呀。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "rumia": "portrait_rumia_defeated"
+          },
+          "listener": "rumia"
+        },
+        {
+          "speaker": "wriggle",
+          "text": "湖边比这里亮多了。你怎么不去管？",
+          "portrait": "portrait_wriggle_defeated",
+          "portraits": {
+            "wriggle": "portrait_wriggle_defeated",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "正要去。剩下的虫子借我照个路。",
+          "portrait": "portrait_reimu_happy",
+          "portraits": {
+            "reimu": "portrait_reimu_happy",
+            "wriggle": "portrait_wriggle_happy"
+          },
+          "listener": "wriggle"
+        },
+        {
+          "speaker": "rumia",
+          "text": "那我呢？",
+          "portrait": "portrait_rumia_surprised",
+          "portraits": {
+            "rumia": "portrait_rumia_surprised",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你把黑暗收回去就行。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "rumia": "portrait_rumia_surprised"
+          },
+          "listener": "rumia"
+        }
+      ]
+    },
+    {
+      "id": "stage2_intro",
+      "title": "第2章 · 冰冻与烈火",
+      "status": "STORY-22-candidate",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "cirno",
+          "text": "看！九！最强的当然要用九！",
+          "portrait": "portrait_cirno_confident",
+          "portraits": {
+            "cirno": "portrait_cirno_confident",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "我有八咫乌，右手就用八！左手嘛，空空的——零！",
+          "portrait": "portrait_utsuho_confident",
+          "portraits": {
+            "utsuho": "portrait_utsuho_confident",
+            "cirno": "portrait_cirno_surprised"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "reimu",
+          "text": "湖水一半开了，一半冻住。你们想煮什么？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "utsuho": "portrait_utsuho_happy"
+          },
+          "listener": "utsuho"
+        },
+        {
+          "speaker": "cirno",
+          "text": "这是在比谁最强！",
+          "portrait": "portrait_cirno_surprised",
+          "portraits": {
+            "cirno": "portrait_cirno_surprised",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "我还没用上地狱的火呢。",
+          "portrait": "portrait_utsuho_happy",
+          "portraits": {
+            "utsuho": "portrait_utsuho_happy",
+            "cirno": "portrait_cirno_confident"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "reimu",
+          "text": "留着。这里没有第二个湖给你换。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "utsuho": "portrait_utsuho_confident"
+          },
+          "listener": "utsuho"
+        },
+        {
+          "speaker": "cirno",
+          "text": "少装了，你的十肯定赢不了我的九！",
+          "portrait": "portrait_cirno_confident",
+          "portraits": {
+            "cirno": "portrait_cirno_confident",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "stage2_clear",
+      "title": "第二关后：没有冷热的感觉",
+      "status": "STORY-07-integrated",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "cirno",
+          "text": "等一下！你刚才怎么连抖都没抖？",
+          "portrait": "portrait_cirno_defeated",
+          "portraits": {
+            "cirno": "portrait_cirno_defeated",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "抖什么？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "cirno": "portrait_cirno_surprised"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "cirno",
+          "text": "冷啊！你袖子都冻硬了！",
+          "portrait": "portrait_cirno_surprised",
+          "portraits": {
+            "cirno": "portrait_cirno_surprised",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "我的火也没把你烤热？",
+          "portrait": "portrait_utsuho_surprised",
+          "portraits": {
+            "utsuho": "portrait_utsuho_surprised",
+            "cirno": "portrait_cirno_surprised"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "reimu",
+          "text": "没有。倒是很刺眼。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "utsuho": "portrait_utsuho_surprised"
+          },
+          "listener": "utsuho"
+        },
+        {
+          "speaker": "cirno",
+          "text": "骗人！难道冰坏了？",
+          "portrait": "portrait_cirno_defeated",
+          "portraits": {
+            "cirno": "portrait_cirno_defeated",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "要不再烧一次……",
+          "portrait": "portrait_utsuho_confident",
+          "portraits": {
+            "utsuho": "portrait_utsuho_confident",
+            "cirno": "portrait_cirno_defeated"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "reimu",
+          "text": "不用了。你们先把湖变回来。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "utsuho": "portrait_utsuho_neutral"
+          },
+          "listener": "utsuho"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "觉大人也许知道。她一看就知道谁在撒谎。",
+          "portrait": "portrait_utsuho_defeated",
+          "portraits": {
+            "utsuho": "portrait_utsuho_defeated",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那就去。总比在这里再烤一次强。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "utsuho": "portrait_utsuho_defeated"
+          },
+          "listener": "utsuho"
+        }
+      ]
+    },
+    {
+      "id": "stage3_intro",
+      "title": "第3章 · 记忆与意识",
+      "status": "STORY-22-candidate",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "satori",
+          "text": "阿空说，你把湖边搅得一团乱。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "湖是她自己烧开的。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "satori": "portrait_satori_happy"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "我知道。她想把这一段藏起来。",
+          "portrait": "portrait_satori_happy",
+          "portraits": {
+            "satori": "portrait_satori_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "koishi",
+          "text": "姐姐用五，我也用五！",
+          "portrait": "portrait_koishi_happy",
+          "portraits": {
+            "koishi": "portrait_koishi_happy",
+            "satori": "portrait_satori_neutral"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你们也给自己挑好了？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "koishi": "portrait_koishi_neutral"
+          },
+          "listener": "koishi"
+        },
+        {
+          "speaker": "satori",
+          "text": "觉悟的“悟”，里面就有个五。借来一用，连这只眼睛也算一份。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "koishi",
+          "text": "我的眼睛睡着了。只拿两只手陪你。",
+          "portrait": "portrait_koishi_neutral",
+          "portraits": {
+            "koishi": "portrait_koishi_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我来问异变，不是来猜字的。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "satori": "portrait_satori_surprised"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "先别急。你的记忆里……怎么只有一顶黑帽子？",
+          "portrait": "portrait_satori_surprised",
+          "portraits": {
+            "satori": "portrait_satori_surprised",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "stage3_clear",
+      "title": "第三关后：只有这一段记忆",
+      "status": "STORY-22-candidate",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "除了魔理沙的炮，你还看见什么？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "satori": "portrait_satori_neutral"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "没有。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我刚才骂你，你也没听见？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "satori": "portrait_satori_neutral"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "那句你说出口了。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "koishi",
+          "text": "姐姐，要不要换个地方看烟花？",
+          "portrait": "portrait_koishi_happy",
+          "portraits": {
+            "koishi": "portrait_koishi_happy",
+            "satori": "portrait_satori_surprised"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "每次都一样，连光散开的地方也没变。你以前的事呢？",
+          "portrait": "portrait_satori_surprised",
+          "portraits": {
+            "satori": "portrait_satori_surprised",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "这不是正在问你吗。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "satori": "portrait_satori_neutral"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "去找永琳吧。再看下去，也只有这道光。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "koishi": "portrait_koishi_happy"
+          },
+          "listener": "koishi"
+        },
+        {
+          "speaker": "koishi",
+          "text": "你去看病呀？那我下次再找你玩。",
+          "portrait": "portrait_koishi_happy",
+          "portraits": {
+            "koishi": "portrait_koishi_happy",
+            "satori": "portrait_satori_neutral"
+          },
+          "listener": "satori"
+        }
+      ]
+    },
+    {
+      "id": "stage4_intro",
+      "title": "第4章 · 刹那与永恒",
+      "status": "STORY-22-candidate",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "sakuya",
+          "text": "请进。别踩着刚擦过的地方。",
+          "portrait": "portrait_sakuya_neutral",
+          "portraits": {
+            "sakuya": "portrait_sakuya_neutral",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "挡着门做什么？你也要比划两下？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "sakuya": "portrait_sakuya_happy"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "sakuya",
+          "text": "十六夜取十六。名字里的数，正合适。",
+          "portrait": "portrait_sakuya_happy",
+          "portraits": {
+            "sakuya": "portrait_sakuya_happy",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "eirin",
+          "text": "那八意便用八。咲夜，让她坐下，觉已经打过招呼了。",
+          "portrait": "portrait_eirin_neutral",
+          "portraits": {
+            "eirin": "portrait_eirin_neutral",
+            "sakuya": "portrait_sakuya_neutral"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那就省事了。直接告诉我哪里不对。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "eirin": "portrait_eirin_neutral"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "eirin",
+          "text": "诊断也想省？先说说，今天醒来以前的事。",
+          "portrait": "portrait_eirin_neutral",
+          "portraits": {
+            "eirin": "portrait_eirin_neutral",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "跟这些数字有什么关系？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "eirin": "portrait_eirin_confident"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "eirin",
+          "text": "等你答得出来，我再说。",
+          "portrait": "portrait_eirin_confident",
+          "portraits": {
+            "eirin": "portrait_eirin_confident",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "stage4_clear",
+      "title": "第四关后：谁也没有停下时间",
+      "status": "STORY-22-candidate",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "诊金也打够了吧。快告诉我——",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "sakuya": "portrait_sakuya_surprised"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "narrator",
+          "text": "半句话停在她嘴边。廊下的钟仍往前走了一格。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "——到底哪里不对。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "sakuya": "portrait_sakuya_surprised"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "sakuya",
+          "text": "我可没停时间。",
+          "portrait": "portrait_sakuya_surprised",
+          "portraits": {
+            "sakuya": "portrait_sakuya_surprised",
+            "eirin": "portrait_eirin_neutral"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我又没问……刚才停了？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "sakuya": "portrait_sakuya_surprised"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "eirin",
+          "text": "停的是你。钟和风都没等。",
+          "portrait": "portrait_eirin_neutral",
+          "portraits": {
+            "eirin": "portrait_eirin_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "冷热感觉不到，现在说话也不利索了。真会挑毛病。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "eirin": "portrait_eirin_neutral"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "eirin",
+          "text": "坐下。还有几件事要问。",
+          "portrait": "portrait_eirin_neutral",
+          "portraits": {
+            "eirin": "portrait_eirin_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "yukari",
+          "text": "问诊还没结束？后面都排起队了。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "sakuya": "portrait_sakuya_surprised"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "narrator",
+          "text": "窗边张开一道隙间。紫的伞尖从里面探出来。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "排队就从门进来！",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "yukari": "portrait_yukari_happy"
+          },
+          "listener": "yukari"
+        }
+      ]
+    },
+    {
+      "id": "stage5_intro",
+      "title": "第5章 · 境界与式神",
+      "status": "STORY-22-candidate",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "yukari",
+          "text": "哦？有趣。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "ran": "portrait_ran_neutral"
+          },
+          "listener": "ran"
+        },
+        {
+          "speaker": "reimu",
+          "text": "先把“有趣”省了。你知道多少？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "yukari": "portrait_yukari_neutral"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "chen",
+          "text": "蓝大人，我也准备好八了！",
+          "portrait": "portrait_chen_happy",
+          "portraits": {
+            "chen": "portrait_chen_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "ran",
+          "text": "橙，先听紫大人的。",
+          "portrait": "portrait_ran_neutral",
+          "portraits": {
+            "ran": "portrait_ran_neutral",
+            "chen": "portrait_chen_happy"
+          },
+          "listener": "chen"
+        },
+        {
+          "speaker": "yukari",
+          "text": "八云嘛，今天就用八。蓝，带上橙。",
+          "portrait": "portrait_yukari_neutral",
+          "portraits": {
+            "yukari": "portrait_yukari_neutral",
+            "ran": "portrait_ran_confident"
+          },
+          "listener": "ran"
+        },
+        {
+          "speaker": "reimu",
+          "text": "连猫也跟你凑一个数？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "yukari": "portrait_yukari_happy"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "ran",
+          "text": "她是我的式神，自然跟我一起。",
+          "portrait": "portrait_ran_confident",
+          "portraits": {
+            "ran": "portrait_ran_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "很好。问一个，还得打三个。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "yukari": "portrait_yukari_happy"
+          },
+          "listener": "yukari"
+        }
+      ]
+    },
+    {
+      "id": "stage5_clear",
+      "title": "第五关后：门里与门外",
+      "status": "STORY-22-candidate",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "chen",
+          "text": "灵梦站在中间，尾巴都没地方放了！",
+          "portrait": "portrait_chen_defeated",
+          "portraits": {
+            "chen": "portrait_chen_defeated",
+            "ran": "portrait_ran_neutral"
+          },
+          "listener": "ran"
+        },
+        {
+          "speaker": "ran",
+          "text": "橙，先回来。",
+          "portrait": "portrait_ran_neutral",
+          "portraits": {
+            "ran": "portrait_ran_neutral",
+            "chen": "portrait_chen_defeated"
+          },
+          "listener": "chen"
+        },
+        {
+          "speaker": "reimu",
+          "text": "让自己的式神帮我打你。你到底图什么？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "yukari": "portrait_yukari_happy"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "yukari",
+          "text": "换了一双手，你也很快就会用了呢。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "ran": "portrait_ran_neutral"
+          },
+          "listener": "ran"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那不然呢。再借两条腿给我？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "yukari": "portrait_yukari_neutral"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "yukari",
+          "text": "还是用自己的走吧。去红魔馆，找那个藏不住话的孩子。",
+          "portrait": "portrait_yukari_neutral",
+          "portraits": {
+            "yukari": "portrait_yukari_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "如果又是一堆谜语，我就回来拆你的门。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "yukari": "portrait_yukari_happy"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "yukari",
+          "text": "记得从外面敲。免得不知道自己站在哪一边。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "stage6_intro",
+      "title": "第6章 · 生存与毁灭",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "flandre",
+          "text": "这回来了个不会被吹走的。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "上面的数字都是你扔的？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "有我的。我玩四重存在，手里的数也用四。",
+          "portrait": "portrait_flandre_neutral",
+          "portraits": {
+            "flandre": "portrait_flandre_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "所以就往外扔？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "你不是接住了吗。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我来没收。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "flandre": "portrait_flandre_confident"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "那你来拿呀。拿到了，再告诉你一件事。",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "stage6_clear",
+      "title": "第六关后：芙兰直说了",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "flandre",
+          "text": "哎呀。还是让你走到头了。",
+          "portrait": "portrait_flandre_defeated",
+          "portraits": {
+            "flandre": "portrait_flandre_defeated",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "总算完了。你要说的事呢？",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "flandre": "portrait_flandre_surprised"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "你是机器人呀。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "……谁？",
+          "portrait": "portrait_robot_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_surprised",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "你呀。外面是灵梦，里面的零件还在转。",
+          "portrait": "portrait_flandre_neutral",
+          "portraits": {
+            "flandre": "portrait_flandre_neutral",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我明明是从神社出来退治异变的。",
+          "portrait": "portrait_robot_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_surprised",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "嗯。你走到哪里，数字就跟到哪里。",
+          "portrait": "portrait_flandre_neutral",
+          "portraits": {
+            "flandre": "portrait_flandre_neutral",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "narrator",
+          "text": "芙兰拨开飘动的光点。细细的亮线绕过她的手，接回灵梦身上。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "等一下。这些都是我放出来的？",
+          "portrait": "portrait_robot_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_surprised",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "找了一路，居然没看自己！",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "一点都不好笑。是谁把我做出来的？",
+          "portrait": "portrait_robot_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_defeated",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "我又没见过。拆开会写着名字吗？",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "reimu": "portrait_robot_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "不许拆。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "narrator",
+          "text": "她握紧手，又松开。新的数字依旧一串串冒出来。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "……这回，打赢也没用啊。",
+          "portrait": "portrait_robot_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_defeated",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "mokou",
+          "listener": "reimu",
+          "portrait": "portrait_mokou_surprised",
+          "portraits": {
+            "mokou": "portrait_mokou_surprised",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "text": "难怪你没觉得烫。原来不是忍着，是根本不知道。"
+        },
+        {
+          "speaker": "reimu",
+          "listener": "mokou",
+          "portrait": "portrait_robot_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_neutral",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "text": "……这件事，我得去问问魔理沙。"
+        },
+        {
+          "speaker": "komachi",
+          "listener": "reimu",
+          "portrait": "portrait_komachi_surprised",
+          "portraits": {
+            "komachi": "portrait_komachi_surprised",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "text": "原来不是来渡河的。害我白忙一场。"
+        },
+        {
+          "speaker": "yuyuko",
+          "listener": "reimu",
+          "portrait": "portrait_yuyuko_neutral",
+          "portraits": {
+            "yuyuko": "portrait_yuyuko_neutral",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "text": "哎呀，看来该回神社找人了。迷路的事，留到下回再说。"
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "title": "正篇结尾：比过去更清楚的招式",
+      "status": "STORY-10-candidate",
+      "background": "bg_ending",
+      "music": "bgm_ending",
+      "pauseBattle": true,
+      "skippable": true,
+      "direction": "神社夜色。芙兰随机器人回来，魔理沙与真灵梦的身影留到Extra正面登场；此处结束正篇视角。",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "回到神社后，她停在后院。芙兰追着光点绕圈，数字却越捉越多。",
+          "portrait": null
+        },
+        {
+          "speaker": "flandre",
+          "text": "你把我刚才的玩法也学会了吧？",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我又不是来拜师的。",
+          "portrait": "portrait_robot_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_defeated",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "narrator",
+          "text": "她抬起手。黑暗里结出细碎的冰花，下一瞬又被一道隙间吞进去。",
+          "portrait": null
+        },
+        {
+          "speaker": "reimu",
+          "text": "……偏偏这些倒记得清楚。",
+          "portrait": "portrait_robot_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_surprised",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "下次你分成四个，我来抓！",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "别添了。再亮下去，神社都藏不住了。",
+          "portrait": "portrait_robot_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_defeated",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "narrator",
+          "text": "前院忽然传来拍门声，接着是魔理沙的嗓门。她停下手，往那边看去。",
+          "portrait": null
+        }
+      ]
+    },
+    {
+      "id": "extra_intro",
+      "title": "Extra · 请本人出马",
+      "status": "STORY-22-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "direction": "玩家为魔理沙与河城荷取，各两手。真人灵梦为道中敌方，尚未加入队伍。",
+      "lines": [
+        {
+          "speaker": "marisa",
+          "text": "还喝茶呢。另一个你都快把后院照穿了。",
+          "portrait": "portrait_marisa_neutral",
+          "portraits": {
+            "marisa": "portrait_marisa_neutral",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "那让她去忙。我这杯还没凉。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "nitori",
+          "text": "她身上的数字停不下来。再过一会儿，这里也得遭殃。",
+          "portrait": "portrait_nitori_surprised",
+          "portraits": {
+            "nitori": "portrait_nitori_surprised",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "又是你们做的东西？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu_true": "portrait_reimu_surprised",
+            "nitori": "portrait_nitori_surprised"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "先把她稳住。我们也照你的数式凑十，工具我带齐了。",
+          "portrait": "portrait_nitori_confident",
+          "portraits": {
+            "nitori": "portrait_nitori_confident",
+            "reimu_true": "portrait_reimu_surprised"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "只差一个肯出门的巫女。",
+          "portrait": "portrait_marisa_happy",
+          "portraits": {
+            "marisa": "portrait_marisa_happy",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "缺人就贴告示，别把我家门踢开。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu_true": "portrait_reimu_defeated",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "marisa",
+          "text": "告示上写“灵梦不敢打灵梦”，怎么样？",
+          "portrait": "portrait_marisa_happy",
+          "portraits": {
+            "marisa": "portrait_marisa_happy",
+            "reimu_true": "portrait_reimu_defeated"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "名字先留着。你们两个倒是正好送上门。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "nitori",
+          "text": "喂，工具箱还没放好！",
+          "portrait": "portrait_nitori_surprised",
+          "portraits": {
+            "nitori": "portrait_nitori_surprised",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        }
+      ]
+    },
+    {
+      "id": "extra_reimu_clear",
+      "title": "Extra · 第三双手",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "direction": "真人灵梦从敌方转到玩家方；实际核心已进入机器人阶段并提供六只手。对白只说明，不伪造加入事件。",
+      "lines": [
+        {
+          "speaker": "reimu_true",
+          "text": "行了，再打鸟居又要修一次。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu_true": "portrait_reimu_defeated",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "marisa",
+          "text": "那就是答应了？",
+          "portrait": "portrait_marisa_happy",
+          "portraits": {
+            "marisa": "portrait_marisa_happy",
+            "reimu_true": "portrait_reimu_defeated"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "我去看一眼。坏掉的东西都算河童的。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "nitori",
+          "text": "怎么打之前不说！",
+          "portrait": "portrait_nitori_defeated",
+          "portraits": {
+            "nitori": "portrait_nitori_defeated",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "现在说也来得及。把手空出来，我也来。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "nitori": "portrait_nitori_defeated"
+          },
+          "listener": "nitori"
+        }
+      ]
+    },
+    {
+      "id": "extra_boss_intro",
+      "title": "Extra · 学会了一切的巫女",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "direction": "机器人灵梦在敌方；魔理沙、荷取、真人灵梦在玩家方。公开预告样本组合，不宣称读取现实玩家数据。",
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "你也是……博丽灵梦？",
+          "portrait": "portrait_robot_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_surprised",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "没有“也”。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "marisa",
+          "text": "你这个语气，倒跟她挺像。",
+          "portrait": "portrait_marisa_happy",
+          "portraits": {
+            "marisa": "portrait_marisa_happy",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu",
+          "text": "我想把数字停下来。可是每试一种办法，又会冒出新的。",
+          "portrait": "portrait_robot_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_defeated",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "nitori",
+          "text": "别再试了！把手放下来，让我接过去。",
+          "portrait": "portrait_nitori_confident",
+          "portraits": {
+            "nitori": "portrait_nitori_confident",
+            "reimu": "portrait_robot_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你知道它怎么关？",
+          "portrait": "portrait_robot_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_surprised",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "nitori",
+          "text": "知道。可你一抬手，我连靠近都办不到。",
+          "portrait": "portrait_nitori_neutral",
+          "portraits": {
+            "nitori": "portrait_nitori_neutral",
+            "reimu": "portrait_robot_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "那就先让她把符卡打完。看你准备了多少。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你们有三个人。",
+          "portrait": "portrait_robot_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_neutral",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "六只手，正好接你这一路的新花样。来吧！",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "extra_midbattle",
+      "title": "Extra · 组合之外",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "direction": "机器人第五张符卡击破后停钟。后半段继续加强组合；不修改生命、BOMB或冷却。",
+      "lines": [
+        {
+          "speaker": "marisa",
+          "text": "还没完？刚才是谁说想停下来的？",
+          "portrait": "portrait_marisa_defeated",
+          "portraits": {
+            "marisa": "portrait_marisa_defeated",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "这几种接在一起，应该就能——",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "你每想出一个办法，神社就多一个洞。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu_true": "portrait_reimu_defeated",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "nitori",
+          "text": "总算能接上了。再压下去一点，我就能把开关拧回来。",
+          "portrait": "portrait_nitori_happy",
+          "portraits": {
+            "nitori": "portrait_nitori_happy",
+            "reimu_true": "portrait_reimu_defeated"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu",
+          "text": "可是不出手，又该怎么结束？",
+          "portrait": "portrait_robot_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_defeated",
+            "reimu_true": "portrait_reimu_defeated"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "这回交给我们。你把最后几张亮出来就行！",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu": "portrait_robot_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "extra_clear",
+      "title": "Extra · 河童工业的回收报告",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "direction": "先停止数字扩散，再说明试验事故与赔偿；机器人清醒保留人格，不牺牲、不永远停机。",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "荷取把一截线接进检修器。最后几颗数字摇晃了一下，落进她的工具箱。",
+          "portrait": null
+        },
+        {
+          "speaker": "nitori",
+          "text": "停了。谁都别再碰这个旋钮。",
+          "portrait": "portrait_nitori_happy",
+          "portraits": {
+            "nitori": "portrait_nitori_happy",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "现在说。谁做的？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "河童工业。新试作的人工智能，本来只该在试验场里学着退治。",
+          "portrait": "portrait_nitori_neutral",
+          "portraits": {
+            "nitori": "portrait_nitori_neutral",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "结果她一边退治，一边把大家的招都记下来了。",
+          "portrait": "portrait_marisa_neutral",
+          "portraits": {
+            "marisa": "portrait_marisa_neutral",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "嗯。出什么招、怎么拆招，全记。可活动范围……画大了一点。",
+          "portrait": "portrait_nitori_defeated",
+          "portraits": {
+            "nitori": "portrait_nitori_defeated",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "一点？整个幻想乡？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu_true": "portrait_reimu_surprised",
+            "nitori": "portrait_nitori_defeated"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "图纸的比例看反了。维修和赔偿，我们出。",
+          "portrait": "portrait_nitori_defeated",
+          "portraits": {
+            "nitori": "portrait_nitori_defeated",
+            "reimu_true": "portrait_reimu_surprised"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "还有我的炮。觉为什么只看见那一段？",
+          "portrait": "portrait_marisa_surprised",
+          "portraits": {
+            "marisa": "portrait_marisa_surprised",
+            "nitori": "portrait_nitori_defeated"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "那是出厂前放给她看的。后来只记出招拆招，没学会怎么回忆。",
+          "portrait": "portrait_nitori_neutral",
+          "portraits": {
+            "nitori": "portrait_nitori_neutral",
+            "marisa": "portrait_marisa_surprised"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那我到底叫什么？",
+          "portrait": "portrait_robot_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_defeated",
+            "reimu_true": "portrait_reimu_surprised"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "先别叫博丽灵梦。有人来讨债，我还得解释两遍。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "reimu": "portrait_robot_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "marisa",
+          "text": "名字慢慢想。今晚不用你退治了。",
+          "portrait": "portrait_marisa_happy",
+          "portraits": {
+            "marisa": "portrait_marisa_happy",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "nitori",
+          "text": "乱飞的数字已经停了。你记住的事还在，明天慢慢整理。",
+          "portrait": "portrait_nitori_happy",
+          "portraits": {
+            "nitori": "portrait_nitori_happy",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "检查之前，先去买酒菜。",
+          "portrait": "portrait_reimu_happy",
+          "portraits": {
+            "reimu_true": "portrait_reimu_happy",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "这也算维修？",
+          "portrait": "portrait_nitori_surprised",
+          "portraits": {
+            "nitori": "portrait_nitori_surprised",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "算赔礼。",
+          "portrait": "portrait_reimu_happy",
+          "portraits": {
+            "reimu_true": "portrait_reimu_happy",
+            "nitori": "portrait_nitori_defeated"
+          },
+          "listener": "nitori"
+        }
+      ]
+    },
+    {
+      "id": "extra_ending",
+      "title": "Extra · 不必计算的夜晚",
+      "status": "STORY-10-candidate",
+      "background": "bg_banquet",
+      "music": "bgm_banquet",
+      "pauseBattle": true,
+      "skippable": true,
+      "direction": "全员酒会；机器人与真人同场身份明确。数字场已经关闭，碰杯不重新发动攻击。",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "灯笼挂回屋檐。桌上的碗没有发光，账单上的数字却很大。",
+          "portrait": null
+        },
+        {
+          "speaker": "cirno",
+          "text": "给我九个！",
+          "portrait": "portrait_cirno_happy",
+          "portraits": {
+            "cirno": "portrait_cirno_happy",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "九个什么？",
+          "portrait": "portrait_utsuho_surprised",
+          "portraits": {
+            "utsuho": "portrait_utsuho_surprised",
+            "cirno": "portrait_cirno_happy"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "cirno",
+          "text": "先拿来再数！",
+          "portrait": "portrait_cirno_confident",
+          "portraits": {
+            "cirno": "portrait_cirno_confident",
+            "utsuho": "portrait_utsuho_surprised"
+          },
+          "listener": "utsuho"
+        },
+        {
+          "speaker": "marisa",
+          "text": "这倒没变。",
+          "portrait": "portrait_marisa_happy",
+          "portraits": {
+            "marisa": "portrait_marisa_happy",
+            "cirno": "portrait_cirno_confident"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "satori",
+          "text": "这次能看见晚饭了。",
+          "portrait": "portrait_satori_happy",
+          "portraits": {
+            "satori": "portrait_satori_happy",
+            "marisa": "portrait_marisa_happy"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "reimu",
+          "text": "别看。我要留最后一块。",
+          "portrait": "portrait_robot_reimu_happy",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_happy",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "koishi",
+          "text": "已经没有最后一块啦。",
+          "portrait": "portrait_koishi_happy",
+          "portraits": {
+            "koishi": "portrait_koishi_happy",
+            "satori": "portrait_satori_surprised"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "sakuya",
+          "text": "盘子在这里。有人需要第二份吗？",
+          "portrait": "portrait_sakuya_happy",
+          "portraits": {
+            "sakuya": "portrait_sakuya_happy",
+            "koishi": "portrait_koishi_happy"
+          },
+          "listener": "koishi"
+        },
+        {
+          "speaker": "eirin",
+          "text": "药瓶收好了。桌上这些，可以放心喝。",
+          "portrait": "portrait_eirin_happy",
+          "portraits": {
+            "eirin": "portrait_eirin_happy",
+            "sakuya": "portrait_sakuya_happy"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "chen",
+          "text": "蓝大人，那个真的会转吗？",
+          "portrait": "portrait_chen_happy",
+          "portraits": {
+            "chen": "portrait_chen_happy",
+            "ran": "portrait_ran_surprised"
+          },
+          "listener": "ran"
+        },
+        {
+          "speaker": "ran",
+          "text": "不许伸手拆客人。",
+          "portrait": "portrait_ran_neutral",
+          "portraits": {
+            "ran": "portrait_ran_neutral",
+            "chen": "portrait_chen_happy"
+          },
+          "listener": "chen"
+        },
+        {
+          "speaker": "yukari",
+          "text": "客人就坐近些。那边可是门外了。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "ran": "portrait_ran_neutral"
+          },
+          "listener": "ran"
+        },
+        {
+          "speaker": "flandre",
+          "text": "下次还来玩吧！",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_robot_reimu_happy"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你先把藏起来的那块点心还我。",
+          "portrait": "portrait_robot_reimu_happy",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_happy",
+            "flandre": "portrait_flandre_surprised"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "nitori",
+          "text": "至少这回记的不是炮了。",
+          "portrait": "portrait_nitori_happy",
+          "portraits": {
+            "nitori": "portrait_nitori_happy",
+            "reimu": "portrait_robot_reimu_happy"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "这张账单也别忘。",
+          "portrait": "portrait_reimu_happy",
+          "portraits": {
+            "reimu_true": "portrait_reimu_happy",
+            "nitori": "portrait_nitori_happy"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "marisa",
+          "text": "先碰杯。谁再算数，谁就去添饭。",
+          "portrait": "portrait_marisa_happy",
+          "portraits": {
+            "marisa": "portrait_marisa_happy",
+            "reimu_true": "portrait_reimu_happy"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "narrator",
+          "text": "杯沿轻轻碰在一起。这一回，鸟居安然无恙。",
+          "portrait": null
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_nightbird",
+      "title": "符卡交锋",
+      "status": "STORY-07-integrated",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "rumia",
+          "text": "太亮了。我把你一个数藏起来吧。",
+          "portrait": "portrait_rumia_confident",
+          "portraits": {
+            "rumia": "portrait_rumia_confident",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你自己的也不见了。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "rumia": "portrait_rumia_neutral"
+          },
+          "listener": "rumia"
+        },
+        {
+          "speaker": "rumia",
+          "text": "这样才公平。动一下亮，动一下暗！",
+          "portrait": "portrait_rumia_happy",
+          "portraits": {
+            "rumia": "portrait_rumia_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你就不怕连树也看不见？",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "rumia": "portrait_rumia_neutral"
+          },
+          "listener": "rumia"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_firefly",
+      "title": "符卡交锋",
+      "status": "STORY-07-integrated",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "好烦啊，这些虫子！等着我来拍扁你们！",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "wriggle": "portrait_wriggle_neutral"
+          },
+          "listener": "wriggle"
+        },
+        {
+          "speaker": "wriggle",
+          "text": "你敢！虫子们，两边各照住一个！",
+          "portrait": "portrait_wriggle_surprised",
+          "portraits": {
+            "wriggle": "portrait_wriggle_surprised",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那个一倒是一直亮着。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "wriggle": "portrait_wriggle_surprised"
+          },
+          "listener": "wriggle"
+        },
+        {
+          "speaker": "wriggle",
+          "text": "给你留盏灯还嫌多？没被照住的数，谁也带不走！",
+          "portrait": "portrait_wriggle_happy",
+          "portraits": {
+            "wriggle": "portrait_wriggle_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_fog",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_rumia",
+      "music": "bgm_rumia",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "rumia",
+          "text": "把灯也藏进雾里，看你还怎么找。",
+          "portrait": "portrait_rumia_confident",
+          "portraits": {
+            "rumia": "portrait_rumia_confident",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "wriggle",
+          "text": "别闷着它们！跟着灵梦的手飞，照一小块。",
+          "portrait": "portrait_wriggle_surprised",
+          "portraits": {
+            "wriggle": "portrait_wriggle_surprised",
+            "rumia": "portrait_rumia_confident"
+          },
+          "listener": "rumia"
+        },
+        {
+          "speaker": "reimu",
+          "text": "一个藏，一个带路。你们到底是哪边的？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "wriggle": "portrait_wriggle_confident"
+          },
+          "listener": "wriggle"
+        },
+        {
+          "speaker": "wriggle",
+          "text": "虫子这边的！它们只肯跟着你的手飞。",
+          "portrait": "portrait_wriggle_confident",
+          "portraits": {
+            "wriggle": "portrait_wriggle_confident",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_freeze",
+      "title": "符卡交锋",
+      "status": "STORY-07-integrated",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "cirno",
+          "text": "这次一次冻两个！",
+          "portrait": "portrait_cirno_confident",
+          "portraits": {
+            "cirno": "portrait_cirno_confident",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你确定没冻到自己要用的？",
+          "portrait": "portrait_reimu_happy",
+          "portraits": {
+            "reimu": "portrait_reimu_happy",
+            "cirno": "portrait_cirno_neutral"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "cirno",
+          "text": "你动一下，我就重新挑两个。猜不到吧！",
+          "portrait": "portrait_cirno_happy",
+          "portraits": {
+            "cirno": "portrait_cirno_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "剩下的两个，够了。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "cirno": "portrait_cirno_neutral"
+          },
+          "listener": "cirno"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_fusion",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "utsuho",
+          "text": "四个符号，烧三个！只留一个凉的！",
+          "portrait": "portrait_utsuho_confident",
+          "portraits": {
+            "utsuho": "portrait_utsuho_confident",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "就剩一个没烧着的了？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "utsuho": "portrait_utsuho_happy"
+          },
+          "listener": "utsuho"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "烧红的带着火气，怎么算都多出一！下次我换个地方烧！",
+          "portrait": "portrait_utsuho_happy",
+          "portraits": {
+            "utsuho": "portrait_utsuho_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "火都烧到算术里了。你可真不挑地方。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "utsuho": "portrait_utsuho_confident"
+          },
+          "listener": "utsuho"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_reactor",
+      "title": "符卡交锋",
+      "status": "STORY-19-integrated",
+      "background": "bg_cirno",
+      "music": "bgm_cirno",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "utsuho",
+          "text": "右手这个还能长大。等我出手的时候——轰！",
+          "portrait": "portrait_utsuho_happy",
+          "portraits": {
+            "utsuho": "portrait_utsuho_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "cirno",
+          "text": "那我就多放几块冰。谁的更厉害？",
+          "portrait": "portrait_cirno_confident",
+          "portraits": {
+            "cirno": "portrait_cirno_confident",
+            "utsuho": "portrait_utsuho_neutral"
+          },
+          "listener": "utsuho"
+        },
+        {
+          "speaker": "reimu",
+          "text": "冰借我。我直接塞进那个火球里。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "cirno": "portrait_cirno_neutral"
+          },
+          "listener": "cirno"
+        },
+        {
+          "speaker": "cirno",
+          "text": "不许偷用！撞到你的线，我就冻断它！",
+          "portrait": "portrait_cirno_surprised",
+          "portraits": {
+            "cirno": "portrait_cirno_surprised",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "utsuho",
+          "text": "这团灭了还有下一团！我看你有多少冰！",
+          "portrait": "portrait_utsuho_confident",
+          "portraits": {
+            "utsuho": "portrait_utsuho_confident",
+            "cirno": "portrait_cirno_surprised"
+          },
+          "listener": "cirno"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_memory",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "satori",
+          "text": "金发，黑帽子……还是她。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "看脸就行。别把炮也搬过来。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "satori": "portrait_satori_confident"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "它盯上你这只手了。再动两次，就要开炮。",
+          "portrait": "portrait_satori_confident",
+          "portraits": {
+            "satori": "portrait_satori_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "连手都给我挑好了？她的炮什么时候这么听话了。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "satori": "portrait_satori_neutral"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "satori",
+          "text": "你着急的样子，倒比那段记忆鲜明。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_unconscious",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "koishi",
+          "text": "这回我不拿自己的数了。借你的。",
+          "portrait": "portrait_koishi_happy",
+          "portraits": {
+            "koishi": "portrait_koishi_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "不借。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "koishi": "portrait_koishi_neutral"
+          },
+          "listener": "koishi"
+        },
+        {
+          "speaker": "koishi",
+          "text": "不借也没关系。心还在跳，过一会儿，你的手就跟着我动啦。",
+          "portrait": "portrait_koishi_neutral",
+          "portraits": {
+            "koishi": "portrait_koishi_neutral",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "喂，你往这边打什么？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "koishi": "portrait_koishi_surprised"
+          },
+          "listener": "koishi"
+        },
+        {
+          "speaker": "koishi",
+          "text": "哎？已经过去了？",
+          "portrait": "portrait_koishi_surprised",
+          "portraits": {
+            "koishi": "portrait_koishi_surprised",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_dream",
+      "title": "数符「日有所思，夜有所梦」",
+      "status": "STORY-22-candidate",
+      "background": "bg_satori",
+      "music": "bgm_satori",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "satori",
+          "text": "总是同一段记忆。换个梦看看吧。",
+          "portrait": "portrait_satori_neutral",
+          "portraits": {
+            "satori": "portrait_satori_neutral",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "koishi",
+          "text": "白天姐姐来，晚上轮到我！",
+          "portrait": "portrait_koishi_happy",
+          "portraits": {
+            "koishi": "portrait_koishi_happy",
+            "satori": "portrait_satori_confident"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你们倒躲起来了，留下加减乘除围着我转。",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "koishi": "portrait_koishi_happy"
+          },
+          "listener": "koishi"
+        },
+        {
+          "speaker": "satori",
+          "text": "那些数可不会等你想好。它们也想碰你的手。",
+          "portrait": "portrait_satori_confident",
+          "portraits": {
+            "satori": "portrait_satori_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "还没醒，手先被它们碰得乱七八糟。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "satori": "portrait_satori_neutral"
+          },
+          "listener": "satori"
+        },
+        {
+          "speaker": "koishi",
+          "text": "咦，那颗已经飘走了。它梦醒得比你快！",
+          "portrait": "portrait_koishi_happy",
+          "portraits": {
+            "koishi": "portrait_koishi_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_dreamseal",
+      "title": "符卡交锋",
+      "status": "STORY-07-integrated",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu_true",
+          "text": "这枚符已经认准了。再过两下，哪也跑不了。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "marisa",
+          "text": "专挑一只手？连个开场烟花都不放。",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "nitori",
+          "text": "烟花没有。你袖子倒把那枚符挡住了！",
+          "portrait": "portrait_nitori_confident",
+          "portraits": {
+            "nitori": "portrait_nitori_confident",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_barrier",
+      "title": "符卡交锋",
+      "status": "STORY-07-integrated",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu_true",
+          "text": "别碰我的数。结界里面不接客。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "marisa",
+          "text": "借出来总可以吧？",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "那就看你有没有本事借到够用的。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_dreamborn",
+      "title": "符卡交锋",
+      "status": "STORY-07-integrated",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu_true",
+          "text": "这只手先来。其余的，我暂时不收。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "怎么还一阵一阵碰不到她？",
+          "portrait": "portrait_nitori_surprised",
+          "portraits": {
+            "nitori": "portrait_nitori_surprised",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "三下就亮一次。她倒给自己留了个清静。",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "nitori": "portrait_nitori_surprised"
+          },
+          "listener": "nitori"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_darkfreeze",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "一明一暗，乘除再轮流冻起来。还认得吗？",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "学了半天，专学怎么给人添麻烦。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "marisa",
+          "text": "加减没冻住。你抄她们的招，还挑着抄啊？",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_memoryrepeat",
+      "title": "符卡交锋",
+      "status": "STORY-07-integrated",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "marisa",
+          "text": "又是我的炮？这次连歇都不歇了。",
+          "portrait": "portrait_marisa_surprised",
+          "portraits": {
+            "marisa": "portrait_marisa_surprised",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "nitori",
+          "text": "每两下换一个瞄准点。还有冻住的符号！",
+          "portrait": "portrait_nitori_surprised",
+          "portraits": {
+            "nitori": "portrait_nitori_surprised",
+            "marisa": "portrait_marisa_surprised"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "连魔理沙最吵的那一段都学全了。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "nitori": "portrait_nitori_surprised"
+          },
+          "listener": "nitori"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_mazetakeover",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "这只手归我点名。过一会儿，连你们出手的工夫也归我。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "到点就抢手？你的手倒是比本人勤快。",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "借的是我的脸，抢的却是我的手。越来越过分了。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_eternity",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "这三道算式，等会儿一起用。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "还带结界。真会挑便宜的学。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "marisa",
+          "text": "连要借哪个数都报出来了，你还真怕我们接不住。",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_exchange",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "nitori",
+          "text": "两个身体，数字每一下都在换！",
+          "portrait": "portrait_nitori_confident",
+          "portraits": {
+            "nitori": "portrait_nitori_confident",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "八、十六、二十四。门外的也可以借。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "才认清一个，另一个又换过来了。忙着赶集吗？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_echo",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "四个。应该够你们借了。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "借过的那个，下一下就躲起来？",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "连数也跟着躲。荷取，你那一身工具也算不过来了？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "nitori",
+          "text": "算得过来！你们倒别光说！",
+          "portrait": "portrait_nitori_confident",
+          "portraits": {
+            "nitori": "portrait_nitori_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_frozenblade",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "marisa",
+          "text": "这回轮到剑了？",
+          "portrait": "portrait_marisa_surprised",
+          "portraits": {
+            "marisa": "portrait_marisa_surprised",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "两下。圈住的那个数会碎。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "连她自己的数也劈？这剑倒是谁都不认。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_mind",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "nitori",
+          "text": "两下是炮，过一会儿手又不听使唤！",
+          "portrait": "portrait_nitori_surprised",
+          "portraits": {
+            "nitori": "portrait_nitori_surprised",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        },
+        {
+          "speaker": "marisa",
+          "text": "两下开炮，到点抢手。比我还忙。",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "nitori": "portrait_nitori_surprised"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "自己的手不够用，连我们的也惦记上了。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_loop",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "这次不歇了。两下以后，这个数就归零。紧接着，再找一个。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "marisa",
+          "text": "还只准写亮着的手。倒是挺会绕圈。",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "她算一圈，我们还得听她报一圈。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu_true": "portrait_reimu_neutral",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        }
+      ]
+    },
+    {
+      "id": "extra_spell_intro_final",
+      "title": "符卡交锋",
+      "status": "STORY-10-candidate",
+      "background": "bg_extra_marisa",
+      "music": "bgm_extra_marisa",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "门外的数也借给你们。两下之后，瞄准的那只、留着那个数的手，都归零。",
+          "portrait": "portrait_robot_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_robot_reimu_confident",
+            "reimu_true": "portrait_reimu_neutral"
+          },
+          "listener": "reimu_true"
+        },
+        {
+          "speaker": "nitori",
+          "text": "开关就在眼前了。再压住她这一轮！",
+          "portrait": "portrait_nitori_confident",
+          "portraits": {
+            "nitori": "portrait_nitori_confident",
+            "reimu": "portrait_robot_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "marisa",
+          "text": "听见没？打完就吃饭。",
+          "portrait": "portrait_marisa_confident",
+          "portraits": {
+            "marisa": "portrait_marisa_confident",
+            "nitori": "portrait_nitori_neutral"
+          },
+          "listener": "nitori"
+        },
+        {
+          "speaker": "reimu_true",
+          "text": "谁再添一张符，谁洗碗。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu_true": "portrait_reimu_confident",
+            "marisa": "portrait_marisa_neutral"
+          },
+          "listener": "marisa"
+        }
+      ]
+    },
+    {
+      "id": "mokou_intro",
+      "title": "六面后半 · 不死者来访",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "flandre",
+          "text": "手酸了。你来陪她玩一会儿。",
+          "portrait": "portrait_flandre_defeated",
+          "portraits": {
+            "flandre": "portrait_flandre_defeated",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "mokou",
+          "text": "地下都闹成这样了。上面还以为又烧了哪间屋子。",
+          "portrait": "portrait_mokou_neutral",
+          "portraits": {
+            "mokou": "portrait_mokou_neutral",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那就帮我把她拎走。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "mokou": "portrait_mokou_confident"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "别急。我也试试归零。烧尽了还活着，正合我的脾气。",
+          "portrait": "portrait_mokou_confident",
+          "portraits": {
+            "mokou": "portrait_mokou_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "flandre",
+          "text": "那两只手都烧光，也算赢？",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "对。两只都归零，我就赢。",
+          "portrait": "portrait_mokou_neutral",
+          "portraits": {
+            "mokou": "portrait_mokou_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "早说。那就连你一块收拾。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "listener": "mokou"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_mokou_honest",
+      "title": "灭罪「正直者之死」",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "鸟飞完了，又换成光？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "mokou": "portrait_mokou_confident"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "左边、右边，火可不认先来后到。",
+          "portrait": "portrait_mokou_confident",
+          "portraits": {
+            "mokou": "portrait_mokou_confident",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "还要迎上去不成？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "现在还是透得过去的淡影。烧成白亮的一整条，才算火候到了。",
+          "portrait": "portrait_mokou_neutral",
+          "portraits": {
+            "mokou": "portrait_mokou_neutral",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "这条还没完，后面又来了。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "mokou": "portrait_mokou_happy"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "我可没说过，得等上一道灭了才放下一道。",
+          "portrait": "portrait_mokou_happy",
+          "portraits": {
+            "mokou": "portrait_mokou_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_timestop",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "sakuya",
+          "text": "茶凉之前，借你一小会儿。",
+          "portrait": "portrait_sakuya_neutral",
+          "portraits": {
+            "sakuya": "portrait_sakuya_neutral",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "怎么每次都是我等你？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "sakuya": "portrait_sakuya_confident"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "sakuya",
+          "text": "我停一次时间，办两件事。慢的是谁呢？",
+          "portrait": "portrait_sakuya_confident",
+          "portraits": {
+            "sakuya": "portrait_sakuya_confident",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "eirin",
+          "text": "倒真是一点空闲也不肯留。",
+          "portrait": "portrait_eirin_happy",
+          "portraits": {
+            "eirin": "portrait_eirin_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "她的空闲，全从我这里拿。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "eirin": "portrait_eirin_happy"
+          },
+          "listener": "eirin"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_medicine",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "eirin",
+          "text": "这回把药炼进数字里，省得你嫌苦。",
+          "portrait": "portrait_eirin_neutral",
+          "portraits": {
+            "eirin": "portrait_eirin_neutral",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那颗有药印的？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "eirin": "portrait_eirin_confident"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "eirin",
+          "text": "带药印的数一沾上手，再大的数也熬成零。",
+          "portrait": "portrait_eirin_confident",
+          "portraits": {
+            "eirin": "portrait_eirin_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那颗一也在你的药方里？",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "eirin": "portrait_eirin_happy"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "eirin",
+          "text": "一也能入药。你每动一次，我便另挑一颗。",
+          "portrait": "portrait_eirin_happy",
+          "portraits": {
+            "eirin": "portrait_eirin_happy",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_gentle_eternity",
+      "title": "时符「永恒的温柔」",
+      "status": "STORY-22-candidate",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "sakuya",
+          "text": "九十九。你的两只手，暂且停在这里。",
+          "portrait": "portrait_sakuya_confident",
+          "portraits": {
+            "sakuya": "portrait_sakuya_confident",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "数都不许动，你还比什么？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "sakuya": "portrait_sakuya_neutral"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "sakuya",
+          "text": "我的线已经伸过去了。每接上一道，这边就近一步。",
+          "portrait": "portrait_sakuya_neutral",
+          "portraits": {
+            "sakuya": "portrait_sakuya_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "eirin",
+          "text": "蓝珠里还封了药。沾上一点，手就软上三秒。",
+          "portrait": "portrait_eirin_neutral",
+          "portraits": {
+            "eirin": "portrait_eirin_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "十六秒。到点我就拆了它。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "eirin": "portrait_eirin_neutral"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "sakuya",
+          "text": "请便。你那一把符纸，还真是见什么都要拆。",
+          "portrait": "portrait_sakuya_happy",
+          "portraits": {
+            "sakuya": "portrait_sakuya_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_eternal_potions",
+      "title": "数符「百年一瞬·长生不老药」",
+      "status": "STORY-22-candidate",
+      "background": "bg_sakuya",
+      "music": "bgm_sakuya",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "sakuya",
+          "text": "借这一瞬，十瓶刚好摆齐。",
+          "portrait": "portrait_sakuya_neutral",
+          "portraits": {
+            "sakuya": "portrait_sakuya_neutral",
+            "eirin": "portrait_eirin_confident"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "eirin",
+          "text": "够了。松手，让药自己走。",
+          "portrait": "portrait_eirin_confident",
+          "portraits": {
+            "eirin": "portrait_eirin_confident",
+            "sakuya": "portrait_sakuya_neutral"
+          },
+          "listener": "sakuya"
+        },
+        {
+          "speaker": "reimu",
+          "text": "走到病人脸上去？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "eirin": "portrait_eirin_happy"
+          },
+          "listener": "eirin"
+        },
+        {
+          "speaker": "eirin",
+          "text": "碰一瓶，手里的数就涨到九十九。药效很足。",
+          "portrait": "portrait_eirin_happy",
+          "portraits": {
+            "eirin": "portrait_eirin_happy",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那你留着给月亮吃吧。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "eirin": "portrait_eirin_confident"
+          },
+          "listener": "eirin"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_gap",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "yukari",
+          "text": "今天，左边和右边闹别扭了。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "别拿它们替你认账。中间那堵墙是什么？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "yukari": "portrait_yukari_neutral"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "yukari",
+          "text": "中间这道不通。最外边嘛，早就接到对面去了。",
+          "portrait": "portrait_yukari_neutral",
+          "portraits": {
+            "yukari": "portrait_yukari_neutral",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "这头出去，那头回来？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "yukari": "portrait_yukari_happy"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "ran",
+          "text": "两头一样高，一寸也没错开。",
+          "portrait": "portrait_ran_neutral",
+          "portraits": {
+            "ran": "portrait_ran_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_family",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "yukari",
+          "text": "外边待够了？里面我又隔了两层。",
+          "portrait": "portrait_yukari_neutral",
+          "portraits": {
+            "yukari": "portrait_yukari_neutral",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你先说，这两道框又翻哪边？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "yukari": "portrait_yukari_neutral"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "ran",
+          "text": "两框之间，向右就成了向左。",
+          "portrait": "portrait_ran_neutral",
+          "portraits": {
+            "ran": "portrait_ran_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "chen",
+          "text": "跑进最里面，又变回来啦！",
+          "portrait": "portrait_chen_happy",
+          "portraits": {
+            "chen": "portrait_chen_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "总算还有个不拧着来的地方。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "yukari": "portrait_yukari_neutral"
+          },
+          "listener": "yukari"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_portals",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "yukari",
+          "text": "这颗数的门，开在同色的另一头。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "乘号怎么也开门了？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "yukari": "portrait_yukari_neutral"
+          },
+          "listener": "yukari"
+        },
+        {
+          "speaker": "yukari",
+          "text": "既然有客人，为什么不开？两头都通。",
+          "portrait": "portrait_yukari_neutral",
+          "portraits": {
+            "yukari": "portrait_yukari_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "ran",
+          "text": "橙、蓝、紫，三对已经接好了。",
+          "portrait": "portrait_ran_neutral",
+          "portraits": {
+            "ran": "portrait_ran_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "连找个乘号，都得绕你的门。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "yukari": "portrait_yukari_happy"
+          },
+          "listener": "yukari"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_agent",
+      "title": "数符「式神=Agent」",
+      "status": "STORY-22-candidate",
+      "background": "bg_yakumo",
+      "music": "bgm_yakumo",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "yukari",
+          "text": "蓝，橙。去陪巫女做一回工。",
+          "portrait": "portrait_yukari_neutral",
+          "portraits": {
+            "yukari": "portrait_yukari_neutral",
+            "ran": "portrait_ran_confident"
+          },
+          "listener": "ran"
+        },
+        {
+          "speaker": "chen",
+          "text": "咦？要站灵梦那边？",
+          "portrait": "portrait_chen_surprised",
+          "portraits": {
+            "chen": "portrait_chen_surprised",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "一边一个。别挤，我站中间。",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "chen": "portrait_chen_surprised"
+          },
+          "listener": "chen"
+        },
+        {
+          "speaker": "ran",
+          "text": "我们两个还是八，你是十。六只手，一起收工。",
+          "portrait": "portrait_ran_confident",
+          "portraits": {
+            "ran": "portrait_ran_confident",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "yukari",
+          "text": "这么能干的式神，可不是天天借得到的。",
+          "portrait": "portrait_yukari_happy",
+          "portraits": {
+            "yukari": "portrait_yukari_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "天天躺着让她们干活的倒只有你。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "yukari": "portrait_yukari_neutral"
+          },
+          "listener": "yukari"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_fourfold",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "flandre",
+          "text": "一个客人，那就多陪你几个我。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "又变成四个了。",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "flandre": "portrait_flandre_confident"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "四个都是真的。追错可不是我的错。",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "别飞了。一个一个过来挨打。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_alone",
+      "title": "秘弹「之后就一个人都没有了吗？」",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "flandre",
+          "text": "你的手，今天也归我玩。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "喂，别贴过来！",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "flandre": "portrait_flandre_confident"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "这次你的手也听我的，停在四！十太多啦。",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那边还丢了只熊。也归我？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "flandre": "portrait_flandre_neutral"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "它手里就一个一。哎呀，身上的线都扯松了！",
+          "portrait": "portrait_flandre_neutral",
+          "portraits": {
+            "flandre": "portrait_flandre_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "先把你的子弹收走，再心疼熊。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "我的弹一碰上，手就不听你的啦。等我数完还没玩完，我可要收一条命。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_maze",
+      "title": "符卡交锋",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "flandre",
+          "text": "先画好路，再把珠子全放上去。",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "那条淡影，就是待会儿要堵上的地方？",
+          "portrait": "portrait_reimu_neutral",
+          "portraits": {
+            "reimu": "portrait_reimu_neutral",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "整条一起！左边转完就换右边，不等你休息。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "边角也堵上了，真够小气的。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "flandre": "portrait_flandre_confident"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "flandre",
+          "text": "我的珠子可会咬断线。瞧，下一条路也画好了！",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "reimu": "portrait_reimu_neutral"
+          },
+          "listener": "reimu"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_mokou_phoenix",
+      "title": "不死「火鸟－凤翼天翔－」",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "mokou",
+          "text": "看着我做什么？鸟已经朝你去了。",
+          "portrait": "portrait_mokou_confident",
+          "portraits": {
+            "mokou": "portrait_mokou_confident",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "连它飞过的路都着火了！",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "它只认你刚才站的地方。火可没那么快散。",
+          "portrait": "portrait_mokou_neutral",
+          "portraits": {
+            "mokou": "portrait_mokou_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "连我的符纸也烧着了。屋里还剩哪儿没着火？",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "mokou": "portrait_mokou_happy"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "这火连线也烧。鸟烧得掉手上的数，也烧得你三秒抬不起手。",
+          "portrait": "portrait_mokou_happy",
+          "portraits": {
+            "mokou": "portrait_mokou_happy",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "都看见了。少往我这边扇风。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "mokou": "portrait_mokou_confident"
+          },
+          "listener": "mokou"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_mokou_volcano",
+      "title": "蓬莱「凯风快晴－富士火山－」",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "reimu",
+          "text": "把富士山搬进屋里，雪倒还没化。",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "山里可全是火。那点雪，护不住你的符纸。",
+          "portrait": "portrait_mokou_neutral",
+          "portraits": {
+            "mokou": "portrait_mokou_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "连我也得绕着山转，还偏要跟你反着走。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "mokou": "portrait_mokou_confident"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "山又不会为你让路。",
+          "portrait": "portrait_mokou_confident",
+          "portraits": {
+            "mokou": "portrait_mokou_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "山不用让。你先让。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "listener": "mokou"
+        }
+      ]
+    },
+    {
+      "id": "stage6_coop_intro",
+      "title": "六面后半 · 不死与毁灭",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "flandre",
+          "text": "烧光又回来。还是你耐玩。",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "mokou": "portrait_mokou_defeated"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "少把我跟那只熊摆一块。",
+          "portrait": "portrait_mokou_defeated",
+          "portraits": {
+            "mokou": "portrait_mokou_defeated",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "alice",
+          "text": "熊也经不起你那样扯。拿来，我看看线。",
+          "portrait": "portrait_alice_neutral",
+          "portraits": {
+            "alice": "portrait_alice_neutral",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "reimu",
+          "text": "爱丽丝？你来修玩具？",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "alice": "portrait_alice_defeated"
+          },
+          "listener": "alice"
+        },
+        {
+          "speaker": "alice",
+          "text": "不然让她接着拆？",
+          "portrait": "portrait_alice_defeated",
+          "portraits": {
+            "alice": "portrait_alice_defeated",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "flandre",
+          "text": "那你牵着这四个我。一起帮她，把手里的数弄没！",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "alice": "portrait_alice_neutral"
+          },
+          "listener": "alice"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你修好一只，她就多腾一只手来打我。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "alice": "portrait_alice_neutral"
+          },
+          "listener": "alice"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_mokou_tobe",
+      "title": "数符「蓬莱人偶-to be or not to be」",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "alice",
+          "text": "侧面这四个，都归我的线牵着。妹红，你可别乱跑。",
+          "portrait": "portrait_alice_neutral",
+          "portraits": {
+            "alice": "portrait_alice_neutral",
+            "reimu": "portrait_reimu_defeated"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "flandre",
+          "text": "四个我一起送！两只手都给你送成零！",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "mokou": "portrait_mokou_neutral"
+          },
+          "listener": "mokou"
+        },
+        {
+          "speaker": "mokou",
+          "text": "我自己也会减。别越帮越多。",
+          "portrait": "portrait_mokou_neutral",
+          "portraits": {
+            "mokou": "portrait_mokou_neutral",
+            "flandre": "portrait_flandre_happy"
+          },
+          "listener": "flandre"
+        },
+        {
+          "speaker": "reimu",
+          "text": "你们的数字还不肯借给我？",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "alice": "portrait_alice_confident"
+          },
+          "listener": "alice"
+        },
+        {
+          "speaker": "alice",
+          "text": "线只通妹红那边。我的人偶，可没答应替你做事。",
+          "portrait": "portrait_alice_confident",
+          "portraits": {
+            "alice": "portrait_alice_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "flandre",
+          "text": "蓬莱人偶。有，还是没有呢？",
+          "portrait": "portrait_flandre_happy",
+          "portraits": {
+            "flandre": "portrait_flandre_happy",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "偏要给她加回去。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "flandre": "portrait_flandre_confident"
+          },
+          "listener": "flandre"
+        }
+      ]
+    },
+    {
+      "id": "stage6_fate_warning",
+      "title": "船钱与丝线",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "komachi",
+          "text": "喂，谁在拿生死打赌？远远的都听见了。",
+          "portrait": "portrait_komachi_surprised",
+          "portraits": {
+            "komachi": "portrait_komachi_surprised",
+            "alice": "portrait_alice_neutral"
+          },
+          "listener": "alice"
+        },
+        {
+          "speaker": "alice",
+          "text": "我只管线。赌账你问她们。",
+          "portrait": "portrait_alice_neutral",
+          "portraits": {
+            "alice": "portrait_alice_neutral",
+            "komachi": "portrait_komachi_surprised"
+          },
+          "listener": "komachi"
+        },
+        {
+          "speaker": "yuyuko",
+          "text": "有生有死，还有人偶。就差船钱了呢。",
+          "portrait": "portrait_yuyuko_happy",
+          "portraits": {
+            "yuyuko": "portrait_yuyuko_happy",
+            "komachi": "portrait_komachi_surprised"
+          },
+          "listener": "komachi"
+        },
+        {
+          "speaker": "reimu",
+          "text": "别看我。异变没解决，一文也不给。",
+          "portrait": "portrait_reimu_defeated",
+          "portraits": {
+            "reimu": "portrait_reimu_defeated",
+            "yuyuko": "portrait_yuyuko_happy"
+          },
+          "listener": "yuyuko"
+        }
+      ]
+    },
+    {
+      "id": "spell_intro_mokou_sisyphus",
+      "title": "数符「生死有命，富贵在天」",
+      "status": "STORY-22-candidate",
+      "background": "bg_flandre",
+      "music": "bgm_flandre",
+      "pauseBattle": true,
+      "skippable": true,
+      "lines": [
+        {
+          "speaker": "komachi",
+          "text": "不要操纵生死啊喂！先把那些线放下。",
+          "portrait": "portrait_komachi_confident",
+          "portraits": {
+            "komachi": "portrait_komachi_confident",
+            "alice": "portrait_alice_neutral"
+          },
+          "listener": "alice"
+        },
+        {
+          "speaker": "alice",
+          "text": "那就劳烦你了。我带熊出去透透气。",
+          "portrait": "portrait_alice_neutral",
+          "portraits": {
+            "alice": "portrait_alice_neutral",
+            "komachi": "portrait_komachi_happy"
+          },
+          "listener": "komachi"
+        },
+        {
+          "speaker": "yuyuko",
+          "text": "不收你的钱。小町倒把船钱撒到天上去了。",
+          "portrait": "portrait_yuyuko_happy",
+          "portraits": {
+            "yuyuko": "portrait_yuyuko_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "有这种好事，你倒不早来。",
+          "portrait": "portrait_reimu_surprised",
+          "portraits": {
+            "reimu": "portrait_reimu_surprised",
+            "yuyuko": "portrait_yuyuko_happy"
+          },
+          "listener": "yuyuko"
+        },
+        {
+          "speaker": "komachi",
+          "text": "三十秒，撒完我就收工。飘出去了可不替你捞。",
+          "portrait": "portrait_komachi_happy",
+          "portraits": {
+            "komachi": "portrait_komachi_happy",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "flandre",
+          "text": "我也撒！大的好看。",
+          "portrait": "portrait_flandre_confident",
+          "portraits": {
+            "flandre": "portrait_flandre_confident",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "mokou",
+          "text": "光顾着钱，连鸟飞过来都不看了？",
+          "portrait": "portrait_mokou_neutral",
+          "portraits": {
+            "mokou": "portrait_mokou_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "komachi",
+          "text": "捡到的归你。可这几位下手，赔进去的就是命了。",
+          "portrait": "portrait_komachi_neutral",
+          "portraits": {
+            "komachi": "portrait_komachi_neutral",
+            "reimu": "portrait_reimu_confident"
+          },
+          "listener": "reimu"
+        },
+        {
+          "speaker": "reimu",
+          "text": "这叫替你们打扫。铜钱归我，别的扫开。",
+          "portrait": "portrait_reimu_confident",
+          "portraits": {
+            "reimu": "portrait_reimu_confident",
+            "komachi": "portrait_komachi_confident"
+          },
+          "listener": "komachi"
+        },
+        {
+          "speaker": "yuyuko",
+          "text": "生死有命，富贵在天。难得见你这么勤快。",
+          "portrait": "portrait_yuyuko_happy",
+          "portraits": {
+            "yuyuko": "portrait_yuyuko_happy",
+            "reimu": "portrait_reimu_surprised"
+          },
+          "listener": "reimu"
+        }
+      ]
+    }
+  ],
+  "barks": [
+    {
+      "suggestedEvent": "laserAim",
+      "speaker": "satori",
+      "text": "还是这道光。",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true
+    },
+    {
+      "suggestedEvent": "memoryLaser",
+      "speaker": "reimu",
+      "text": "这道光，我确实记得。",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true
+    },
+    {
+      "suggestedEvent": "unconsciousTakeover",
+      "speaker": "koishi",
+      "text": "哎，手自己动了。",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true
+    },
+    {
+      "suggestedEvent": "sakuyaForecast",
+      "speaker": "sakuya",
+      "text": "下一刻的两式，先给你看看。",
+      "status": "archived-not-bound",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true,
+      "notes": "旧机制候选，未接入运行版；主线现为临场两式/蓬莱之药标记，不得据此恢复预告或护罩。Extra的三式与结界由独立剧情和机制负责。"
+    },
+    {
+      "suggestedEvent": "spellShift:shield_on",
+      "speaker": "eirin",
+      "text": "护罩这一刻，先借数吧。",
+      "status": "archived-not-bound",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true,
+      "notes": "旧机制候选，未接入运行版；主线现为临场两式/蓬莱之药标记，不得据此恢复预告或护罩。Extra的三式与结界由独立剧情和机制负责。"
+    },
+    {
+      "suggestedEvent": "gapSwap",
+      "speaker": "yukari",
+      "text": "换个位置，再看一眼。",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true
+    },
+    {
+      "suggestedEvent": "relayAim",
+      "speaker": "ran",
+      "text": "橙，看清传来的数字。",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true
+    },
+    {
+      "suggestedEvent": "laevatein",
+      "speaker": "flandre",
+      "text": "这一只，我要劈下去啦！",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true
+    },
+    {
+      "suggestedEvent": "rippleAim",
+      "speaker": "flandre",
+      "text": "找到了！这次是这个数！",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true
+    },
+    {
+      "suggestedEvent": "extraSamplePreview_proposed",
+      "speaker": "reimu",
+      "text": "这道数式，我见过。",
+      "status": "draft",
+      "cooldownSeconds": 8,
+      "neverBlocksInput": true,
+      "notes": "仅Extra机器人Boss候选短语；无对应运行事件，尚未实现。"
+    }
+  ],
+  "editorialRevision": "P0.30.1",
+  "chapters": [
+    {
+      "stageIndex": 0,
+      "title": "光明与黑暗"
+    },
+    {
+      "stageIndex": 1,
+      "title": "冰冻与烈火"
+    },
+    {
+      "stageIndex": 2,
+      "title": "记忆与意识"
+    },
+    {
+      "stageIndex": 3,
+      "title": "刹那与永恒"
+    },
+    {
+      "stageIndex": 4,
+      "title": "境界与式神"
+    },
+    {
+      "stageIndex": 5,
+      "title": "生存与毁灭"
+    }
+  ]
+}

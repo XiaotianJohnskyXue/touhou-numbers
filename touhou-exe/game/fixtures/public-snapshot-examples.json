@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": 1,
+  "contract": "tn-exe-port-1",
+  "status": "adapter-examples-not-Godot-implementation",
+  "samples": [
+    {
+      "id": "rumia-start",
+      "origin": "Actual TN-0.22.0 createPractice state mapped to proposed port-1 DTO",
+      "snapshot": {
+        "schemaVersion": "tn-exe-port-1",
+        "revision": 1,
+        "run": {
+          "version": "TN-0.22.0",
+          "phase": "battle",
+          "stage": 0,
+          "spellIndex": 0,
+          "practice": true,
+          "difficulty": "normal",
+          "lives": 3,
+          "bombs": 3
+        },
+        "playerUnits": [
+          {
+            "id": "reimu",
+            "character": "reimu",
+            "name": "博丽灵梦",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "p-reimu-l",
+                "label": "左手",
+                "goal": 10,
+                "value": 1,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "p-reimu-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 1,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "enemyUnits": [
+          {
+            "id": "rumia",
+            "character": "rumia",
+            "name": "露米娅",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-rumia-l",
+                "label": "左手",
+                "goal": 10,
+                "value": 1,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-rumia-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 1,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "one",
+            "value": 1,
+            "label": "公共1",
+            "owner": "public",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-l",
+            "value": 1,
+            "label": "博丽灵梦·左手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-r",
+            "value": 1,
+            "label": "博丽灵梦·右手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "e-rumia-l",
+            "value": 1,
+            "label": "露米娅·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-rumia-r",
+            "value": 1,
+            "label": "露米娅·右手",
+            "owner": "enemy",
+            "hidden": false
+          }
+        ],
+        "spell": {
+          "index": 0,
+          "total": 2,
+          "kind": "nonspell",
+          "spellNumber": 0,
+          "spellTotal": 1,
+          "name": "非符",
+          "description": "普通数式，没有额外机制；达到各位置目标后封存。",
+          "mechanic": "none",
+          "mechanics": [
+            "none"
+          ],
+          "actionDriven": false,
+          "actionStep": 1,
+          "blockedOps": [],
+          "blockedSources": [],
+          "blockedTargets": [],
+          "hiddenHands": [],
+          "darkActive": false,
+          "frozenHands": [],
+          "immuneHands": [],
+          "bonusSources": [],
+          "notice": "非符 · 无特殊效果，双手到10进入符卡",
+          "mechanicMarks": [],
+          "links": [],
+          "forecast": [],
+          "takeoverPending": false
+        },
+        "timing": {
+          "nowMs": 0,
+          "phaseStartMs": 0,
+          "beatMs": 6000,
+          "phaseLimitMs": 360000,
+          "elapsedMs": 0,
+          "remainingMs": 360000,
+          "queuedOperation": null,
+          "player": {
+            "unitId": "reimu",
+            "readyAtMs": 0,
+            "remainingMs": 0,
+            "ready": true,
+            "periodMs": 3000
+          },
+          "enemies": [
+            {
+              "unitId": "rumia",
+              "readyAtMs": 21600,
+              "periodMs": 21600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 21600,
+              "resetting": false
+            }
+          ],
+          "nextEventAtMs": 6000
+        },
+        "queuedOperation": null,
+        "publicLog": [
+          "[第1关 · 阶段1/2 非符 · 0.0秒 · 第1拍] 露米娅 · 非符 · 阶段1/2 · 生命3 · BOMB 3",
+          "[第1关 · 阶段1/2 非符 · 0.0秒 · 第1拍] 起点 · 博丽灵梦 [1，1] · 露米娅 [1，1]",
+          "[第1关 · 阶段1/2 非符 · 0.0秒 · 第1拍] 独立冷却 · 灵梦准备好可先用BOMB，再跨边拖拽一次；每次运算后冷却0.54秒 · NORMAL · 无开场蓄势 · 非符 · 无特殊效果，双手到10进入符卡"
+        ],
+        "canBomb": false
+      }
+    },
+    {
+      "id": "laser-mark",
+      "origin": "Actual TN-0.22.0 createPractice state mapped to proposed port-1 DTO",
+      "snapshot": {
+        "schemaVersion": "tn-exe-port-1",
+        "revision": 1,
+        "run": {
+          "version": "TN-0.22.0",
+          "phase": "battle",
+          "stage": 2,
+          "spellIndex": 1,
+          "practice": true,
+          "difficulty": "normal",
+          "lives": 3,
+          "bombs": 3
+        },
+        "playerUnits": [
+          {
+            "id": "reimu",
+            "character": "reimu",
+            "name": "博丽灵梦",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "p-reimu-l",
+                "label": "左手",
+                "goal": 10,
+                "value": 2,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "p-reimu-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 3,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "enemyUnits": [
+          {
+            "id": "satori",
+            "character": "satori",
+            "name": "古明地觉",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-satori-l",
+                "label": "左手",
+                "goal": 5,
+                "value": 2,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-satori-r",
+                "label": "右手",
+                "goal": 5,
+                "value": 3,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-satori-eye",
+                "label": "第三眼",
+                "goal": 5,
+                "value": 4,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          },
+          {
+            "id": "koishi",
+            "character": "koishi",
+            "name": "古明地恋",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-koishi-l",
+                "label": "左手",
+                "goal": 5,
+                "value": 1,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-koishi-r",
+                "label": "右手",
+                "goal": 5,
+                "value": 3,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "one",
+            "value": 1,
+            "label": "公共1",
+            "owner": "public",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-l",
+            "value": 2,
+            "label": "博丽灵梦·左手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-r",
+            "value": 3,
+            "label": "博丽灵梦·右手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "e-satori-l",
+            "value": 2,
+            "label": "古明地觉·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-satori-r",
+            "value": 3,
+            "label": "古明地觉·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-satori-eye",
+            "value": 4,
+            "label": "古明地觉·第三眼",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-koishi-l",
+            "value": 1,
+            "label": "古明地恋·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-koishi-r",
+            "value": 3,
+            "label": "古明地恋·右手",
+            "owner": "enemy",
+            "hidden": false
+          }
+        ],
+        "spell": {
+          "index": 1,
+          "total": 4,
+          "kind": "spell",
+          "spellNumber": 1,
+          "spellTotal": 2,
+          "name": "回忆「恐怖的回忆」",
+          "description": "开场锁定灵梦一只未封存手；再运算两次后，仅将被瞄准且仍未封存的手归0。先封存则激光落空，不转射另一手。休息两式后再瞄准。",
+          "mechanic": "memoryLaser",
+          "mechanics": [
+            "memoryLaser"
+          ],
+          "actionDriven": true,
+          "actionStep": 1,
+          "blockedOps": [],
+          "blockedSources": [],
+          "blockedTargets": [],
+          "hiddenHands": [],
+          "darkActive": false,
+          "frozenHands": [],
+          "immuneHands": [],
+          "bonusSources": [],
+          "notice": "记忆魔炮 · 再2式，瞄准博丽灵梦·左手归0；封存可保护",
+          "mechanicMarks": [
+            {
+              "handId": "p-reimu-l",
+              "kind": "laser",
+              "label": "激光瞄准",
+              "description": "再2式，仅这只未封存手归0；封存则空放"
+            }
+          ],
+          "links": [],
+          "forecast": [],
+          "takeoverPending": false
+        },
+        "timing": {
+          "nowMs": 0,
+          "phaseStartMs": 0,
+          "beatMs": 6000,
+          "phaseLimitMs": 360000,
+          "elapsedMs": 0,
+          "remainingMs": 360000,
+          "queuedOperation": null,
+          "player": {
+            "unitId": "reimu",
+            "readyAtMs": 0,
+            "remainingMs": 0,
+            "ready": true,
+            "periodMs": 3000
+          },
+          "enemies": [
+            {
+              "unitId": "satori",
+              "readyAtMs": 16800,
+              "periodMs": 50400,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 16800,
+              "resetting": false
+            },
+            {
+              "unitId": "koishi",
+              "readyAtMs": 25200,
+              "periodMs": 33600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 25200,
+              "resetting": false
+            }
+          ],
+          "nextEventAtMs": 6000
+        },
+        "queuedOperation": null,
+        "publicLog": [
+          "[第3关 · 阶段2/4 符卡 · 0.0秒 · 操作1] 古明地觉与古明地恋 · 回忆「恐怖的回忆」 · 阶段2/4 · 生命3 · BOMB 3",
+          "[第3关 · 阶段2/4 符卡 · 0.0秒 · 操作1] 起点 · 博丽灵梦 [2，3] · 古明地觉 [2，3，4] · 古明地恋 [1，3]",
+          "[第3关 · 阶段2/4 符卡 · 0.0秒 · 操作1] 独立冷却 · 灵梦准备好可先用BOMB，再跨边拖拽一次；每次运算后冷却0.54秒 · NORMAL · 多人错峰出手 · 记忆魔炮 · 再2式，瞄准博丽灵梦·左手归0；封存可保护"
+        ],
+        "canBomb": false
+      }
+    },
+    {
+      "id": "yakumo-six-hands",
+      "origin": "Actual TN-0.22.0 createPractice state mapped to proposed port-1 DTO",
+      "snapshot": {
+        "schemaVersion": "tn-exe-port-1",
+        "revision": 1,
+        "run": {
+          "version": "TN-0.22.0",
+          "phase": "battle",
+          "stage": 4,
+          "spellIndex": 1,
+          "practice": true,
+          "difficulty": "normal",
+          "lives": 3,
+          "bombs": 3
+        },
+        "playerUnits": [
+          {
+            "id": "reimu",
+            "character": "reimu",
+            "name": "博丽灵梦",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "p-reimu-l",
+                "label": "左手",
+                "goal": 10,
+                "value": 2,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "p-reimu-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 4,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "enemyUnits": [
+          {
+            "id": "chen",
+            "character": "chen",
+            "name": "橙",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-chen-l",
+                "label": "左手",
+                "goal": 8,
+                "value": 2,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-chen-r",
+                "label": "右手",
+                "goal": 8,
+                "value": 5,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          },
+          {
+            "id": "ran",
+            "character": "ran",
+            "name": "八云蓝",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-ran-l",
+                "label": "左手",
+                "goal": 8,
+                "value": 3,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-ran-r",
+                "label": "右手",
+                "goal": 8,
+                "value": 7,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          },
+          {
+            "id": "yukari",
+            "character": "yukari",
+            "name": "八云紫",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-yukari-l",
+                "label": "左手",
+                "goal": 8,
+                "value": 5,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-yukari-r",
+                "label": "右手",
+                "goal": 8,
+                "value": 9,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "one",
+            "value": 1,
+            "label": "公共1",
+            "owner": "public",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-l",
+            "value": 2,
+            "label": "博丽灵梦·左手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-r",
+            "value": 4,
+            "label": "博丽灵梦·右手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "e-chen-l",
+            "value": 2,
+            "label": "橙·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-chen-r",
+            "value": 5,
+            "label": "橙·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-ran-l",
+            "value": 3,
+            "label": "八云蓝·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-ran-r",
+            "value": 7,
+            "label": "八云蓝·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-yukari-l",
+            "value": 5,
+            "label": "八云紫·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-yukari-r",
+            "value": 9,
+            "label": "八云紫·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "boundary",
+            "value": 8,
+            "label": "境界借数",
+            "owner": "public",
+            "hidden": false
+          }
+        ],
+        "spell": {
+          "index": 1,
+          "total": 6,
+          "kind": "spell",
+          "spellNumber": 1,
+          "spellTotal": 3,
+          "name": "境符「四重结界」",
+          "description": "每2次灵梦运算后，交换提前连线的两名敌人的未封存数字；任一先封存则空放。保留按操作轮换的8→16→24境界借数，三人目标仍为8。",
+          "mechanic": "boundary",
+          "mechanics": [
+            "boundary",
+            "gapSwap"
+          ],
+          "actionDriven": true,
+          "actionStep": 1,
+          "blockedOps": [],
+          "blockedSources": [],
+          "blockedTargets": [],
+          "hiddenHands": [],
+          "darkActive": false,
+          "frozenHands": [],
+          "immuneHands": [],
+          "bonusSources": [
+            {
+              "id": "boundary",
+              "value": 8,
+              "label": "境界借数"
+            }
+          ],
+          "notice": "境界 · 本次额外借8；灵梦运算完成后换16；隙间 · 再2式交换标记的两只敌手",
+          "mechanicMarks": [
+            {
+              "handId": "e-chen-l",
+              "kind": "swap",
+              "label": "隙间交换",
+              "description": "再2式交换；任一封存则空放"
+            },
+            {
+              "handId": "e-ran-l",
+              "kind": "swap",
+              "label": "隙间交换",
+              "description": "再2式交换；任一封存则空放"
+            }
+          ],
+          "links": [
+            {
+              "from": "e-chen-l",
+              "to": "e-ran-l",
+              "kind": "swap"
+            }
+          ],
+          "forecast": [],
+          "takeoverPending": false
+        },
+        "timing": {
+          "nowMs": 0,
+          "phaseStartMs": 0,
+          "beatMs": 6000,
+          "phaseLimitMs": 360000,
+          "elapsedMs": 0,
+          "remainingMs": 360000,
+          "queuedOperation": null,
+          "player": {
+            "unitId": "reimu",
+            "readyAtMs": 0,
+            "remainingMs": 0,
+            "ready": true,
+            "periodMs": 3000
+          },
+          "enemies": [
+            {
+              "unitId": "chen",
+              "readyAtMs": 18000,
+              "periodMs": 36000,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 18000,
+              "resetting": false
+            },
+            {
+              "unitId": "ran",
+              "readyAtMs": 24000,
+              "periodMs": 54000,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 24000,
+              "resetting": false
+            },
+            {
+              "unitId": "yukari",
+              "readyAtMs": 30000,
+              "periodMs": 72000,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 30000,
+              "resetting": false
+            }
+          ],
+          "nextEventAtMs": 6000
+        },
+        "queuedOperation": null,
+        "publicLog": [
+          "[第5关 · 阶段2/6 符卡 · 0.0秒 · 操作1] 八云一家 · 境符「四重结界」 · 阶段2/6 · 生命3 · BOMB 3",
+          "[第5关 · 阶段2/6 符卡 · 0.0秒 · 操作1] 起点 · 博丽灵梦 [2，4] · 橙 [2，5] · 八云蓝 [3，7] · 八云紫 [5，9]",
+          "[第5关 · 阶段2/6 符卡 · 0.0秒 · 操作1] 独立冷却 · 灵梦准备好可先用BOMB，再跨边拖拽一次；每次运算后冷却0.54秒 · NORMAL · 多人错峰出手 · 境界 · 本次额外借8；灵梦运算完成后换16；隙间 · 再2式交换标记的两只敌手"
+        ],
+        "canBomb": false
+      }
+    },
+    {
+      "id": "flandre-eight-hands",
+      "origin": "Actual TN-0.22.0 createPractice state mapped to proposed port-1 DTO",
+      "snapshot": {
+        "schemaVersion": "tn-exe-port-1",
+        "revision": 1,
+        "run": {
+          "version": "TN-0.22.0",
+          "phase": "battle",
+          "stage": 5,
+          "spellIndex": 7,
+          "practice": true,
+          "difficulty": "normal",
+          "lives": 3,
+          "bombs": 3
+        },
+        "playerUnits": [
+          {
+            "id": "reimu",
+            "character": "reimu",
+            "name": "博丽灵梦",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "p-reimu-l",
+                "label": "左手",
+                "goal": 10,
+                "value": 5,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "p-reimu-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 6,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "enemyUnits": [
+          {
+            "id": "flandre1",
+            "character": "flandre",
+            "name": "芙兰·本体",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-flandre1-l",
+                "label": "左手",
+                "goal": 4,
+                "value": 7,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-flandre1-r",
+                "label": "右手",
+                "goal": 4,
+                "value": 15,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          },
+          {
+            "id": "flandre2",
+            "character": "flandre",
+            "name": "芙兰·分身一",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-flandre2-l",
+                "label": "左手",
+                "goal": 4,
+                "value": 11,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-flandre2-r",
+                "label": "右手",
+                "goal": 4,
+                "value": 19,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          },
+          {
+            "id": "flandre3",
+            "character": "flandre",
+            "name": "芙兰·分身二",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-flandre3-l",
+                "label": "左手",
+                "goal": 4,
+                "value": 13,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-flandre3-r",
+                "label": "右手",
+                "goal": 4,
+                "value": 21,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          },
+          {
+            "id": "flandre4",
+            "character": "flandre",
+            "name": "芙兰·分身三",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-flandre4-l",
+                "label": "左手",
+                "goal": 4,
+                "value": 17,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-flandre4-r",
+                "label": "右手",
+                "goal": 4,
+                "value": 23,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "one",
+            "value": 1,
+            "label": "公共1",
+            "owner": "public",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-l",
+            "value": 5,
+            "label": "博丽灵梦·左手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-r",
+            "value": 6,
+            "label": "博丽灵梦·右手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre1-l",
+            "value": 7,
+            "label": "芙兰·本体·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre1-r",
+            "value": 15,
+            "label": "芙兰·本体·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre2-l",
+            "value": 11,
+            "label": "芙兰·分身一·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre2-r",
+            "value": 19,
+            "label": "芙兰·分身一·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre3-l",
+            "value": 13,
+            "label": "芙兰·分身二·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre3-r",
+            "value": 21,
+            "label": "芙兰·分身二·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre4-l",
+            "value": 17,
+            "label": "芙兰·分身三·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-flandre4-r",
+            "value": 23,
+            "label": "芙兰·分身三·右手",
+            "owner": "enemy",
+            "hidden": false
+          }
+        ],
+        "spell": {
+          "index": 7,
+          "total": 8,
+          "kind": "spell",
+          "spellNumber": 4,
+          "spellTotal": 4,
+          "name": "QED「495年的波纹」",
+          "description": "锁定公开的非0、非目标数；两次灵梦运算后，全场仍等于该数的未封存手归0。休息两式再锁数；不追踪位置，不改锁定值，封存始终保留。",
+          "mechanic": "ripple",
+          "mechanics": [
+            "ripple"
+          ],
+          "actionDriven": true,
+          "actionStep": 1,
+          "blockedOps": [],
+          "blockedSources": [],
+          "blockedTargets": [],
+          "hiddenHands": [],
+          "darkActive": false,
+          "frozenHands": [],
+          "immuneHands": [],
+          "bonusSources": [],
+          "notice": "495年波纹 · 再2式，双方未封存数字5一起归0",
+          "mechanicMarks": [
+            {
+              "handId": "p-reimu-l",
+              "kind": "wave",
+              "label": "波纹 5",
+              "description": "再2式，双方仍为5的未封存数字归0"
+            }
+          ],
+          "links": [],
+          "forecast": [],
+          "takeoverPending": false
+        },
+        "timing": {
+          "nowMs": 0,
+          "phaseStartMs": 0,
+          "beatMs": 6000,
+          "phaseLimitMs": 360000,
+          "elapsedMs": 0,
+          "remainingMs": 360000,
+          "queuedOperation": null,
+          "player": {
+            "unitId": "reimu",
+            "readyAtMs": 0,
+            "remainingMs": 0,
+            "ready": true,
+            "periodMs": 3000
+          },
+          "enemies": [
+            {
+              "unitId": "flandre1",
+              "readyAtMs": 21600,
+              "periodMs": 57600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 21600,
+              "resetting": false
+            },
+            {
+              "unitId": "flandre2",
+              "readyAtMs": 36000,
+              "periodMs": 57600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 36000,
+              "resetting": false
+            },
+            {
+              "unitId": "flandre3",
+              "readyAtMs": 50400,
+              "periodMs": 57600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 50400,
+              "resetting": false
+            },
+            {
+              "unitId": "flandre4",
+              "readyAtMs": 64800,
+              "periodMs": 57600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 64800,
+              "resetting": false
+            }
+          ],
+          "nextEventAtMs": 6000
+        },
+        "queuedOperation": null,
+        "publicLog": [
+          "[第6关 · 阶段8/8 符卡 · 0.0秒 · 操作1] 芙兰四重存在 · QED「495年的波纹」 · 阶段8/8 · 生命3 · BOMB 3",
+          "[第6关 · 阶段8/8 符卡 · 0.0秒 · 操作1] 起点 · 博丽灵梦 [5，6] · 芙兰·本体 [7，15] · 芙兰·分身一 [11，19] · 芙兰·分身二 [13，21] · 芙兰·分身三 [17，23]",
+          "[第6关 · 阶段8/8 符卡 · 0.0秒 · 操作1] 独立冷却 · 灵梦准备好可先用BOMB，再跨边拖拽一次；每次运算后冷却0.54秒 · NORMAL · 多人错峰出手 · 495年波纹 · 再2式，双方未封存数字5一起归0"
+        ],
+        "canBomb": false
+      }
+    },
+    {
+      "id": "rumia-dark",
+      "origin": "One real successful operation after spell start",
+      "snapshot": {
+        "schemaVersion": "tn-exe-port-1",
+        "revision": 1,
+        "run": {
+          "version": "TN-0.22.0",
+          "phase": "battle",
+          "stage": 0,
+          "spellIndex": 1,
+          "practice": true,
+          "difficulty": "normal",
+          "lives": 3,
+          "bombs": 3
+        },
+        "playerUnits": [
+          {
+            "id": "reimu",
+            "character": "reimu",
+            "name": "博丽灵梦",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "p-reimu-l",
+                "label": "左手",
+                "goal": 10,
+                "value": null,
+                "sealed": false,
+                "hidden": true
+              },
+              {
+                "id": "p-reimu-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 3,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "enemyUnits": [
+          {
+            "id": "rumia",
+            "character": "rumia",
+            "name": "露米娅",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-rumia-l",
+                "label": "左手",
+                "goal": 10,
+                "value": null,
+                "sealed": false,
+                "hidden": true
+              },
+              {
+                "id": "e-rumia-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 4,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "one",
+            "value": 1,
+            "label": "公共1",
+            "owner": "public",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-l",
+            "value": null,
+            "label": "博丽灵梦·左手",
+            "owner": "player",
+            "hidden": true
+          },
+          {
+            "id": "p-reimu-r",
+            "value": 3,
+            "label": "博丽灵梦·右手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "e-rumia-l",
+            "value": null,
+            "label": "露米娅·左手",
+            "owner": "enemy",
+            "hidden": true
+          },
+          {
+            "id": "e-rumia-r",
+            "value": 4,
+            "label": "露米娅·右手",
+            "owner": "enemy",
+            "hidden": false
+          }
+        ],
+        "spell": {
+          "index": 1,
+          "total": 2,
+          "kind": "spell",
+          "spellNumber": 1,
+          "spellTotal": 1,
+          "name": "夜符「夜中鸟」",
+          "description": "开场明；灵梦每完成一次四则运算切换明暗。暗时双方各隐藏一只未封存手；等待、敌方行动和BOMB不切换。",
+          "mechanic": "darkness",
+          "mechanics": [
+            "darkness"
+          ],
+          "actionDriven": true,
+          "actionStep": 2,
+          "blockedOps": [],
+          "blockedSources": [],
+          "blockedTargets": [],
+          "hiddenHands": [
+            "p-reimu-l",
+            "e-rumia-l"
+          ],
+          "darkActive": true,
+          "frozenHands": [],
+          "immuneHands": [],
+          "bonusSources": [],
+          "notice": "暗幕 · 暗：双方各隐藏一只未封存手；灵梦下一次运算完成后转明",
+          "darknessStep": 2,
+          "mechanicMarks": [],
+          "links": [],
+          "forecast": [],
+          "takeoverPending": false
+        },
+        "timing": {
+          "nowMs": 0,
+          "phaseStartMs": 0,
+          "beatMs": 6000,
+          "phaseLimitMs": 360000,
+          "elapsedMs": 0,
+          "remainingMs": 360000,
+          "queuedOperation": null,
+          "player": {
+            "unitId": "reimu",
+            "readyAtMs": 3000,
+            "remainingMs": 3000,
+            "ready": false,
+            "periodMs": 3000
+          },
+          "enemies": [
+            {
+              "unitId": "rumia",
+              "readyAtMs": 21600,
+              "periodMs": 21600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 21600,
+              "resetting": false
+            }
+          ],
+          "nextEventAtMs": 3000
+        },
+        "queuedOperation": null,
+        "publicLog": [
+          "[第1关 · 阶段2/2 符卡 · 0.0秒 · 操作1] 露米娅 · 夜符「夜中鸟」 · 阶段2/2 · 生命3 · BOMB 3",
+          "[第1关 · 阶段2/2 符卡 · 0.0秒 · 操作1] 起点 · 博丽灵梦 [2，3] · 露米娅 [2，4]",
+          "[第1关 · 阶段2/2 符卡 · 0.0秒 · 操作1] 独立冷却 · 灵梦准备好可先用BOMB，再跨边拖拽一次；每次运算后冷却0.54秒 · NORMAL · 无开场蓄势 · 暗幕 · 明：全部数字可见；灵梦下一次运算完成后转暗",
+          "[第1关 · 阶段2/2 符卡 · 0.0秒 · 操作1] 我方操作：借公共1 1，改我方·博丽灵梦·左手 2→3；2＋1＝3",
+          "[第1关 · 阶段2/2 符卡 · 0.0秒 · 操作2] 暗幕 · 暗：双方各隐藏一只未封存手；灵梦下一次运算完成后转明"
+        ],
+        "canBomb": false
+      }
+    },
+    {
+      "id": "koishi-takeover",
+      "origin": "Two actual operations; next result is not promised",
+      "snapshot": {
+        "schemaVersion": "tn-exe-port-1",
+        "revision": 1,
+        "run": {
+          "version": "TN-0.22.0",
+          "phase": "battle",
+          "stage": 2,
+          "spellIndex": 3,
+          "practice": true,
+          "difficulty": "normal",
+          "lives": 3,
+          "bombs": 3
+        },
+        "playerUnits": [
+          {
+            "id": "reimu",
+            "character": "reimu",
+            "name": "博丽灵梦",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "p-reimu-l",
+                "label": "左手",
+                "goal": 10,
+                "value": 4,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "p-reimu-r",
+                "label": "右手",
+                "goal": 10,
+                "value": 5,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "enemyUnits": [
+          {
+            "id": "satori",
+            "character": "satori",
+            "name": "古明地觉",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-satori-l",
+                "label": "左手",
+                "goal": 5,
+                "value": 2,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-satori-r",
+                "label": "右手",
+                "goal": 5,
+                "value": 4,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-satori-eye",
+                "label": "第三眼",
+                "goal": 5,
+                "value": 6,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          },
+          {
+            "id": "koishi",
+            "character": "koishi",
+            "name": "古明地恋",
+            "resetAtRound": null,
+            "hands": [
+              {
+                "id": "e-koishi-l",
+                "label": "左手",
+                "goal": 5,
+                "value": 2,
+                "sealed": false,
+                "hidden": false
+              },
+              {
+                "id": "e-koishi-r",
+                "label": "右手",
+                "goal": 5,
+                "value": 3,
+                "sealed": false,
+                "hidden": false
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "id": "one",
+            "value": 1,
+            "label": "公共1",
+            "owner": "public",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-l",
+            "value": 4,
+            "label": "博丽灵梦·左手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "p-reimu-r",
+            "value": 5,
+            "label": "博丽灵梦·右手",
+            "owner": "player",
+            "hidden": false
+          },
+          {
+            "id": "e-satori-l",
+            "value": 2,
+            "label": "古明地觉·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-satori-r",
+            "value": 4,
+            "label": "古明地觉·右手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-satori-eye",
+            "value": 6,
+            "label": "古明地觉·第三眼",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-koishi-l",
+            "value": 2,
+            "label": "古明地恋·左手",
+            "owner": "enemy",
+            "hidden": false
+          },
+          {
+            "id": "e-koishi-r",
+            "value": 3,
+            "label": "古明地恋·右手",
+            "owner": "enemy",
+            "hidden": false
+          }
+        ],
+        "spell": {
+          "index": 3,
+          "total": 4,
+          "kind": "spell",
+          "spellNumber": 2,
+          "spellTotal": 2,
+          "name": "无意识「弹幕的墨迹测验」",
+          "description": "第3、6、9…次有效运算被恋替换为随机合法四则操作，包含双向改写；占用本次操作，不额外加一次。可以在提交前先用BOMB。",
+          "mechanic": "unconscious",
+          "mechanics": [
+            "unconscious"
+          ],
+          "actionDriven": true,
+          "actionStep": 3,
+          "blockedOps": [],
+          "blockedSources": [],
+          "blockedTargets": [],
+          "hiddenHands": [],
+          "darkActive": false,
+          "frozenHands": [],
+          "immuneHands": [],
+          "bonusSources": [],
+          "notice": "无意识 · 下一式由恋接管，随机执行一个合法双向算式",
+          "mechanicMarks": [],
+          "links": [],
+          "forecast": [],
+          "takeoverPending": true
+        },
+        "timing": {
+          "nowMs": 6000,
+          "phaseStartMs": 0,
+          "beatMs": 6000,
+          "phaseLimitMs": 360000,
+          "elapsedMs": 6000,
+          "remainingMs": 354000,
+          "queuedOperation": null,
+          "player": {
+            "unitId": "reimu",
+            "readyAtMs": 6000,
+            "remainingMs": 0,
+            "ready": true,
+            "periodMs": 3000
+          },
+          "enemies": [
+            {
+              "unitId": "satori",
+              "readyAtMs": 16800,
+              "periodMs": 50400,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 10800,
+              "resetting": false
+            },
+            {
+              "unitId": "koishi",
+              "readyAtMs": 25200,
+              "periodMs": 33600,
+              "activations": 0,
+              "resetAtMs": null,
+              "remainingMs": 19200,
+              "resetting": false
+            }
+          ],
+          "nextEventAtMs": 12000
+        },
+        "queuedOperation": null,
+        "publicLog": [
+          "[第3关 · 阶段4/4 符卡 · 0.0秒 · 操作1] 古明地觉与古明地恋 · 无意识「弹幕的墨迹测验」 · 阶段4/4 · 生命3 · BOMB 3",
+          "[第3关 · 阶段4/4 符卡 · 0.0秒 · 操作1] 起点 · 博丽灵梦 [3，4] · 古明地觉 [2，4，6] · 古明地恋 [2，3]",
+          "[第3关 · 阶段4/4 符卡 · 0.0秒 · 操作1] 独立冷却 · 灵梦准备好可先用BOMB，再跨边拖拽一次；每次运算后冷却0.54秒 · NORMAL · 多人错峰出手 · 无意识 · 再3式由恋接管",
+          "[第3关 · 阶段4/4 符卡 · 0.0秒 · 操作1] 我方操作：借公共1 1，改我方·博丽灵梦·左手 3→4；3＋1＝4",
+          "[第3关 · 阶段4/4 符卡 · 0.0秒 · 操作2] 无意识 · 再2式由恋接管",
+          "[第3关 · 阶段4/4 符卡 · 0.5秒 · 操作2] 我方操作：借公共1 1，改我方·博丽灵梦·右手 4→5；4＋1＝5",
+          "[第3关 · 阶段4/4 符卡 · 0.5秒 · 操作3] 无意识 · 下一式由恋接管，随机执行一个合法双向算式"
+        ],
+        "canBomb": false
+      },
+      "preview": {
+        "legal": true,
+        "takeoverPending": true,
+        "before": null,
+        "input": null,
+        "sourceValue": null,
+        "operand": null,
+        "raw": null,
+        "value": null,
+        "sealed": null,
+        "formula": "恋将接管：随机执行一个合法算式",
+        "executions": []
+      }
+    }
+  ]
+}

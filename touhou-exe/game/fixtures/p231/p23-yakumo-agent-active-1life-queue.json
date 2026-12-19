@@ -1,0 +1,244 @@
+{
+  "contentFingerprint": "a3e0e396205c52355d7c69f7f13d2a85bba3dd6f5d439506ef4e5f206ce8d760",
+  "contractVersion": "tn-exe-port-1",
+  "eventNamespace": "65f6f3d7285a0-4da78f--7fffffe2adfffa2b",
+  "eventSerial": 3,
+  "revision": 7,
+  "ruleExtensions": [
+    "tn-public-one-cd-1",
+    "tn-flandre-phase-roster-speed-1",
+    "tn-mod100-stage-expansion-1",
+    "tn-live-reactor-lamp-timestop-1",
+    "tn-capture-score-paced-freeze-1",
+    "tn-random-origin-bomb-intent-1",
+    "tn-potion-survival-practice-extra-1",
+    "tn-potion-seal-eternity-speed-1",
+    "tn-periodic-boundary-1",
+    "tn-nested-boundary-1",
+    "tn-paired-portals-1",
+    "tn-eternity-potion-cut-block-1",
+    "tn-pressure-lines-outward-bomb-seal-1",
+    "tn-agent-cursor-danmaku-1"
+  ],
+  "schemaVersion": "tn-exe-save-1",
+  "state": {
+    "battle": {
+      "basicLeft": 0,
+      "destroyedSources": [],
+      "enemyUnits": [
+        {
+          "character": "yukari",
+          "goal": 8,
+          "hands": [
+            {
+              "goal": 8,
+              "id": "e-yukari-l",
+              "label": "左手",
+              "sealed": false,
+              "value": 3
+            },
+            {
+              "goal": 8,
+              "id": "e-yukari-r",
+              "label": "右手",
+              "sealed": false,
+              "value": 4
+            }
+          ],
+          "id": "yukari",
+          "name": "八云紫",
+          "resetAtRound": null
+        }
+      ],
+      "lastOp": "add",
+      "mechanics": [
+        "agentTeam"
+      ],
+      "playerOperations": 1,
+      "playerUnits": [
+        {
+          "character": "reimu",
+          "goal": 10,
+          "hands": [
+            {
+              "goal": 10,
+              "id": "p-reimu-l",
+              "label": "左手",
+              "sealed": false,
+              "value": 4
+            },
+            {
+              "goal": 10,
+              "id": "p-reimu-r",
+              "label": "右手",
+              "sealed": false,
+              "value": 4
+            }
+          ],
+          "id": "reimu",
+          "name": "博丽灵梦",
+          "resetAtRound": null
+        },
+        {
+          "character": "ran",
+          "goal": 8,
+          "hands": [
+            {
+              "goal": 8,
+              "id": "p-ran-l",
+              "label": "左手",
+              "sealed": false,
+              "value": 2
+            },
+            {
+              "goal": 8,
+              "id": "p-ran-r",
+              "label": "右手",
+              "sealed": true,
+              "value": 8
+            }
+          ],
+          "id": "ran",
+          "name": "八云蓝",
+          "resetAtRound": null
+        },
+        {
+          "character": "chen",
+          "goal": 8,
+          "hands": [
+            {
+              "goal": 8,
+              "id": "p-chen-l",
+              "label": "左手",
+              "sealed": false,
+              "value": 3
+            },
+            {
+              "goal": 8,
+              "id": "p-chen-r",
+              "label": "右手",
+              "sealed": false,
+              "value": 2
+            }
+          ],
+          "id": "chen",
+          "name": "橙",
+          "resetAtRound": null
+        }
+      ],
+      "round": 1,
+      "specialLeft": 0,
+      "spellState": {}
+    },
+    "bombs": 2,
+    "difficulty": "normal",
+    "lives": 1,
+    "log": [
+      "[第5关 · 阶段8/8 符卡 · 0.0秒 · 第1拍] 八云一家 · 数符「式神=Agent」 · 阶段8/8 · 生命3 · BOMB 3",
+      "[第5关 · 阶段8/8 符卡 · 0.0秒 · 第1拍] 起点 · 博丽灵梦 [3，4] · 八云蓝 [2，3] · 橙 [3，2] · 八云紫 [3，4]",
+      "[第5关 · 阶段8/8 符卡 · 0.0秒 · 第1拍] 独立冷却 · BOMB独立即时使用，不占普通冷却；跨边拖拽一次；每次运算后冷却2.16秒；公共1实际借用后独立冷却2.16秒，可暂存等待 · NORMAL · 无开场蓄势 · 共同指挥六手 · 灵梦到10，蓝和橙到8；全部封存才通过，90秒未完成则扣命原起点重试",
+      "[第5关 · 阶段8/8 符卡 · 0.0秒 · 第1拍] 灵符「梦想封印」 · BOMB 3→2 · 敌方全部数字恢复本段抽到的起点并解封；随机封存一只自机未封手（若有）；各方冷却不变。",
+      "[第5关 · 阶段8/8 符卡 · 0.0秒 · 第1拍] 我方操作：借公共1 1，改我方·博丽灵梦·左手 3→4.0；3＋1＝4",
+      "[第5关 · 阶段8/8 符卡 · 0.0秒 · 第1拍] 已暂存一式 · 4＋1＝5 · 冷却完成自动执行"
+    ],
+    "phase": "battle",
+    "phaseId": "yakumo-agent",
+    "phaseOrigin": {
+      "enemyStarts": [
+        [
+          3,
+          4
+        ]
+      ],
+      "mode": "pool",
+      "phaseId": "yakumo-agent",
+      "playerStarts": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "poolIndex": 1
+    },
+    "practice": true,
+    "practiceMode": "spell",
+    "queuedOperation": {
+      "action": {
+        "op": "add",
+        "source": "one",
+        "target": "p-reimu-l",
+        "type": "operate"
+      },
+      "queuedAtMs": 0,
+      "sourceValue": 1,
+      "spellIndex": 7,
+      "stage": 4,
+      "targetValue": 4
+    },
+    "randomState": 1199730374,
+    "ruleExtensions": [
+      "tn-public-one-cd-1",
+      "tn-flandre-phase-roster-speed-1",
+      "tn-mod100-stage-expansion-1",
+      "tn-live-reactor-lamp-timestop-1",
+      "tn-capture-score-paced-freeze-1",
+      "tn-random-origin-bomb-intent-1",
+      "tn-potion-survival-practice-extra-1",
+      "tn-potion-seal-eternity-speed-1",
+      "tn-periodic-boundary-1",
+      "tn-nested-boundary-1",
+      "tn-paired-portals-1",
+      "tn-eternity-potion-cut-block-1",
+      "tn-pressure-lines-outward-bomb-seal-1",
+      "tn-agent-cursor-danmaku-1"
+    ],
+    "score": {
+      "current": {
+        "base": 7500000,
+        "eligible": false,
+        "failureReasons": [
+          "bombUsed"
+        ],
+        "kind": "spell",
+        "phaseId": "yakumo-agent",
+        "settled": false
+      },
+      "firstPhaseOrdinal": 31,
+      "legacyUnscored": false,
+      "records": [],
+      "total": 0
+    },
+    "seed": 231,
+    "spellIndex": 7,
+    "stage": 4,
+    "timing": {
+      "enemyTimers": [
+        {
+          "activations": 0,
+          "periodMs": 144000,
+          "readyAtMs": 60000,
+          "resetAtMs": null,
+          "unitId": "yukari"
+        }
+      ],
+      "freezeUntilMs": 0,
+      "nowMs": 0,
+      "phaseStartMs": 0,
+      "playerReadyAtMs": 12000,
+      "publicOneLastUsedAtMs": 0,
+      "publicOnePauseMs": 0,
+      "publicOneReadyAtMs": 12000,
+      "revision": 4
+    },
+    "version": "TN-0.22.0"
+  },
+  "version": "TN-0.22.0"
+}

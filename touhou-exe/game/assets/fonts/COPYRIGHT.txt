@@ -1,0 +1,13 @@
+Font copyright notices copied from the unmodified font name tables.
+
+Noto Sans CJK SC Regular
+© 2014-2021 Adobe (http://www.adobe.com/).
+Source: https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+License: assets/fonts/OFL-NotoSansCJK.txt
+Font file bytes are unmodified.
+
+JetBrains Mono Bold
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+Source: https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Bold.ttf
+License: assets/fonts/OFL-JetBrainsMono.txt
+Font file bytes are unmodified.
